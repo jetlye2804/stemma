@@ -18,7 +18,7 @@ GitHub Desktop has a clear workflow, but it is an [Electron app](https://github.
 
 - **Memory**: GitHub Desktop 4.0.1 runs as 4 processes that use about 168 MB after start. Stemma runs as 1 process that uses about 33 MB.
 - **Start time**: the first window of GitHub Desktop is on screen after about 0.79 seconds. The first window of Stemma is on screen after about 0.26 seconds.
-- **Size**: the GitHub Desktop download is 556 MB, and the app is 1,212 MB on disk. The Stemma download is 8.5 MB, and the app is 18 MB on disk.
+- **Size**: the GitHub Desktop download is 556 MB, and the app is 1.2 GB on disk. The Stemma download is 8.0 MB, and the app is 15 MB on disk.
 
 ### Sourcetree
 
@@ -27,7 +27,7 @@ Sourcetree is a native AppKit app, and Atlassian still releases updates for it. 
 - **Only maintenance releases**: each release in 2026 is a "Minor Release" with bug fixes and security fixes, as the [release notes](https://product-downloads.atlassian.com/software/sourcetree/ReleaseNotes/Sourcetree_4.2.21.html) show.
 - **No Liquid Glass**: the release notes show no adoption of Liquid Glass. The only visual change in 2026 is a new app icon.
 - **An old baseline**: Sourcetree 4.2.21 still supports macOS 10.15, which Apple released in 2019.
-- **Size**: the download is 72 MB, and the app is 180 MB on disk. That is about 10 times the size of Stemma.
+- **Size**: the download is 72 MB, and the app is 180 MB on disk. That is about 12 times the size of Stemma.
 
 Sourcetree is not heavy on memory: after start it uses 34 MB, about the same as Stemma. Its first window is on screen after about 0.45 seconds.
 
@@ -35,11 +35,11 @@ One part is my opinion and not a measurement: the Sourcetree interface looks dat
 
 ### Measurements
 
-| | Stemma 1.3.5 | GitHub Desktop 4.0.1 | Sourcetree 4.2.21 |
+| | Stemma 1.3.6 | GitHub Desktop 4.0.1 | Sourcetree 4.2.21 |
 |---|---|---|---|
 | Technology | Swift, AppKit | Electron, TypeScript, React | AppKit |
-| Download size | 8.5 MB | 556 MB | 72 MB |
-| App size on disk | 18 MB | 1,212 MB | 180 MB |
+| Download size | 8.0 MB | 556 MB | 72 MB |
+| App size on disk | 15 MB | 1.2 GB | 180 MB |
 | Processes after start | 1 | 4 | 1 |
 | Memory after start | 33 MB | 168 MB | 34 MB |
 | Time to the first window | 0.26 s | 0.79 s | 0.45 s |
@@ -52,6 +52,7 @@ How I measured, on 2026-12-22:
 - "Time to the first window" is the time from process start until the first window is on screen.
 - "Memory" is the physical footprint that the macOS `footprint` tool reports, 15 seconds after start. For GitHub Desktop it is the sum of its 4 processes.
 - The first of the three starts of GitHub Desktop was the slowest (3.4 seconds) and used the most memory (300 MB).
+- The Stemma sizes are of the 1.3.6 release. The Stemma memory and time values are of 1.3.5, which has the same code except for one toolbar change.
 - GitHub Desktop has an option for an empty profile folder. For Sourcetree I used a temporary home folder as the empty profile.
 - GitHub Desktop includes its own Git (683 MB) and the Copilot CLI (194 MB). The Electron framework is 301 MB. Stemma uses the Git that is on your Mac.
 

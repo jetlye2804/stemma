@@ -18,7 +18,7 @@ GitHub Desktop 的工作流程很清楚，但它是用 TypeScript 和 React 寫�
 
 - **記憶體**：GitHub Desktop 4.0.1 啟動後有 4 個程序，總共使用約 168 MB。Stemma 只有 1 個程序，使用約 33 MB。
 - **啟動時間**：GitHub Desktop 的第一個視窗大約 0.79 秒後出現在螢幕上。Stemma 的第一個視窗大約 0.26 秒後出現。
-- **大小**：GitHub Desktop 的下載檔是 556 MB，App 在磁碟上佔 1,212 MB。Stemma 的下載檔是 8.5 MB，App 在磁碟上佔 18 MB。
+- **大小**：GitHub Desktop 的下載檔是 556 MB，App 在磁碟上佔 1.2 GB。Stemma 的下載檔是 8.0 MB，App 在磁碟上佔 15 MB。
 
 ### Sourcetree
 
@@ -27,7 +27,7 @@ Sourcetree 是原生的 AppKit App，Atlassian 也還在為它發佈更新。以
 - **只有維護性更新**：從[版本說明](https://product-downloads.atlassian.com/software/sourcetree/ReleaseNotes/Sourcetree_4.2.21.html)可以看到，2026 年的每個版本都是「Minor Release」，內容是錯誤修正和安全性修正。
 - **沒有 Liquid Glass**：版本說明裡沒有支援 Liquid Glass 的紀錄。2026 年唯一的視覺變動是換了新的 App 圖像。
 - **基準很舊**：Sourcetree 4.2.21 仍然支援 Apple 在 2019 年推出的 macOS 10.15。
-- **大小**：下載檔是 72 MB，App 在磁碟上佔 180 MB，大約是 Stemma 的 10 倍。
+- **大小**：下載檔是 72 MB，App 在磁碟上佔 180 MB，大約是 Stemma 的 12 倍。
 
 Sourcetree 並不吃記憶體：啟動後它使用 34 MB，和 Stemma 差不多。它的第一個視窗大約 0.45 秒後出現在螢幕上。
 
@@ -35,11 +35,11 @@ Sourcetree 並不吃記憶體：啟動後它使用 34 MB，和 Stemma 差不多�
 
 ### 測量數據
 
-| | Stemma 1.3.5 | GitHub Desktop 4.0.1 | Sourcetree 4.2.21 |
+| | Stemma 1.3.6 | GitHub Desktop 4.0.1 | Sourcetree 4.2.21 |
 |---|---|---|---|
 | 技術 | Swift、AppKit | Electron、TypeScript、React | AppKit |
-| 下載大小 | 8.5 MB | 556 MB | 72 MB |
-| App 佔用磁碟空間 | 18 MB | 1,212 MB | 180 MB |
+| 下載大小 | 8.0 MB | 556 MB | 72 MB |
+| App 佔用磁碟空間 | 15 MB | 1.2 GB | 180 MB |
 | 啟動後的程序數 | 1 | 4 | 1 |
 | 啟動後的記憶體 | 33 MB | 168 MB | 34 MB |
 | 第一個視窗出現的時間 | 0.26 秒 | 0.79 秒 | 0.45 秒 |
@@ -52,6 +52,7 @@ Sourcetree 並不吃記憶體：啟動後它使用 34 MB，和 Stemma 差不多�
 - 「第一個視窗出現的時間」是指從程序啟動，到第一個視窗出現在螢幕上的時間。
 - 「記憶體」是指啟動 15 秒後，macOS 的 `footprint` 工具回報的實體記憶體用量。GitHub Desktop 的數值是它 4 個程序的總和。
 - GitHub Desktop 三次啟動中，第一次最慢（3.4 秒），使用的記憶體也最多（300 MB）。
+- Stemma 的大小數據來自 1.3.6 發佈版。Stemma 的記憶體和時間數據來自 1.3.5，兩者的程式碼只差一處工具列的改動。
 - GitHub Desktop 有指定空白設定檔檔案夾的選項。Sourcetree 沒有，所以我用一個暫時的個人專屬檔案夾當作它的空白設定檔。
 - GitHub Desktop 內建 Git（683 MB）和 Copilot CLI（194 MB），Electron 框架佔 301 MB。Stemma 使用你 Mac 上已有的 Git。
 
