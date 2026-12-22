@@ -23,7 +23,7 @@ Snapshot artifacts to ignore (not bugs): source-list selection renders as a blac
 
 ## Safety (hard rules)
 - Test mutating git ops (commit, reset, rebase, stash, discard, push, force push, clone, create) **only on throwaway repos under /tmp**, using a local bare repo (`git init --bare`) as the remote.
-- **Never** push to a real remote, and never mutate the user's real work repos (the repos listed in the app's sidebar).
+- **Never** push to a real remote, and never mutate the user's real work repos (the repos listed in the app's sidebar; `CLAUDE.local.md`, not in git, names their folder).
 - Destructive UI actions (discard, hard reset, force push, delete branch, drop stash) need an NSAlert confirmation.
 
 ## UI audit (required for every UI change)

@@ -2,6 +2,8 @@
 
 Stemma is a native Git client for macOS. It combines the daily workflow of GitHub Desktop with the commit graph and sidebar of Sourcetree.
 
+![The Graph view of Stemma on a demo repository: the sidebar with branches, the commit graph, and the detail of the selected commit](docs/screenshot-graph.png)
+
 Current version: 1.3.4 (28). Download it from the [Releases page](https://github.com/jetlye2804/stemma/releases/latest). The build is not notarized, so macOS blocks the first open. The [Install](#install) section shows how to open it.
 
 ## Why Stemma exists
@@ -100,4 +102,6 @@ The next step is Developer ID signing and notarization, so that the release buil
 
 ## License
 
-This repository has no license file yet. The licenses of the third-party parts are in [Stemma/Vendor/](Stemma/Vendor/).
+Stemma is available under the [MIT License](LICENSE).
+
+The third-party parts keep their own licenses, which are in [Stemma/Vendor/](Stemma/Vendor/).
