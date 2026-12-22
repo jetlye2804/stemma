@@ -6,7 +6,7 @@ The module contract (file ownership, core API, UI, safety and localization rules
 
 Status: ✅ done · 🚧 in progress · ⏳ planned · 💤 backlog (not scheduled)
 
-**Now:** 1.3.5 (29), the first public release on GitHub — a repo that breaks while its window tab is in the background no longer brings that tab to the front; each comment in Issues and Pull Requests folds with a chevron; diff highlighting moved from shiki-swift to SwiftHighlight (about 100 times faster in the benchmark); UI suite last run green at 1.1.4 (19/19); next Developer ID signing + notarization.
+**Now:** 1.3.6 (30) — the icon under the toolbar's glass lens takes the accent colour while the lens is dragged. 1.3.5 (29) was the first public release on GitHub: a repo that breaks while its window tab is in the background no longer brings that tab to the front; each comment in Issues and Pull Requests folds with a chevron; diff highlighting moved from shiki-swift to SwiftHighlight (about 100 times faster in the benchmark); UI suite last run green at 1.1.4 (19/19); next Developer ID signing + notarization.
 
 ---
 
@@ -86,6 +86,7 @@ Status: ✅ done · 🚧 in progress · ⏳ planned · 💤 backlog (not schedul
 | Issues/PRs: Rendered/Raw markdown (GitHub HTML), inline images, avatars, disk cache with ETag (304s don't use rate limit), capsule filter control, left-aligned PR metadata | ✅ |
 | Background window tabs do not reload and do not show error sheets until selected (a sheet brought the tab to the front); self-check `scripts/qa-bgerror.sh` | ✅ |
 | Issues/PRs: each comment folds and unfolds with a chevron at the top right (no page JavaScript) | ✅ |
+| Toolbar tabs: while the glass lens is dragged, the part of each icon under the lens takes the accent colour, like an iOS tab bar (AppKit does not do this; the lens position is worked out from the press point and the drag distance, checked on screen recordings) | ✅ |
 
 ### QA
 | QA item | Status |

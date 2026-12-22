@@ -169,6 +169,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                             if !w.isKeyWindow { NotificationCenter.default.post(name: NSWindow.didBecomeKeyNotification, object: w) }
                         } }
                         DispatchQueue.main.asyncAfter(deadline: .now() + 10) { state("selected"); exit(0) }
+                    case "tabcontrol":   // the control AppKit builds for the tab toolbar group (the lens tint needs its frame)
+                        print("TABCONTROL \(wc.tabControl.map { "\(type(of: $0)) segments=\($0.segmentCount) frame=\($0.frame) window=\($0.convert($0.bounds, to: nil))" } ?? "not found")")
                     case "tabs":   // a worktree tab next to its main repo (tab titles)
                         for n in ["shop", "wt-merged-dirty"] { if let r = RepoStore.shared.repos.first(where: { $0.name == n }) { Workspace.shared.open(r) } }
                     default: break

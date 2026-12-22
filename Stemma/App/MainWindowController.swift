@@ -99,6 +99,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, NSToolba
         window.toolbar = toolbar
 
         NotificationCenter.default.addObserver(self, selector: #selector(repoChanged(_:)), name: .repoDidChange, object: nil)
+        watchLensDrags()
         updateTitle()
     }
 
@@ -135,17 +136,81 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, NSToolba
     /// Active tab icon in the accent colour (like an iOS tab bar); the others stay template so the toolbar tints them.
     private func refreshTabIcons() {
         guard let group = tabPicker else { return }
-        for (item, tab) in zip(group.subitems, MainTab.allCases) {
+        // While the glass lens is dragged, the accent colour follows the lens and not the selection (see "Lens tint" below).
+        var lens: (lo: CGFloat, hi: CGFloat, segment: CGFloat, height: CGFloat)?
+        if let d = lensDrag, let x = lensX, let c = tabControl, c.bounds.width > 0 {
+            let seg = c.bounds.width / CGFloat(MainTab.allCases.count)
+            // Measured on macOS 27: the lens starts centred on the pressed tab and then moves by the drag distance (it keeps the
+            // offset of the press point), it stops at the first and the last tab, and it is 1.25 times the size of a tab while lifted.
+            let mid = min(max(d.startMid + x - d.downX, seg / 2), c.bounds.width - seg / 2)
+            let half = seg * Self.lensScale / 2 - 1.5   // 1.5 pt in from the rim, where the glass bends the picture
+            lens = (mid - half, mid + half, seg, c.bounds.height * Self.lensScale - 3)
+        }
+        for (i, (item, tab)) in zip(group.subitems, MainTab.allCases).enumerated() {
+            let badge = tab == .changes ? changesCount : nil
+            let under = lens.map { (lo: $0.lo - CGFloat(i) * $0.segment, hi: $0.hi - CGFloat(i) * $0.segment, segment: $0.segment, height: $0.height) }
+            let active = lens == nil && tab.rawValue == group.selectedIndex
+            let key = "\(active)|\(badge ?? -1)|\(under.map { "\(Int(($0.lo * 2).rounded()))" } ?? "-")"   // half-point steps
+            if i < tabIconKeys.count, tabIconKeys[i] == key { continue }   // unchanged: a new image would only make the toolbar redraw
+            if i < tabIconKeys.count { tabIconKeys[i] = key } else { tabIconKeys.append(key) }
             let icon = NSImage(systemSymbolName: tab.symbol, accessibilityDescription: tab.title)!.withSymbolConfiguration(.init(pointSize: 17, weight: .regular))!
-            item.image = Self.tabIcon(icon, active: tab.rawValue == group.selectedIndex, badge: tab == .changes ? changesCount : nil)
+            item.image = Self.tabIcon(icon, active: active, badge: badge, lens: under)
+        }
+    }
+    private var tabIconKeys: [String] = []
+
+    // MARK: Lens tint
+
+    /// The icon under the glass lens takes the accent colour while the lens is dragged, like an iOS tab bar. AppKit moves the lens
+    /// but does not say where it is, and its drag is a tracking loop that event monitors do not see. So a mouse-down on the tab
+    /// control starts a timer that reads the pointer position until the button is up.
+    private var lensX: CGFloat?   // pointer x in the tab control's coordinates, while the lens is dragged
+    private var lensDrag: (downX: CGFloat, startMid: CGFloat)?   // where the press was, and the centre of the pressed tab
+    private static let lensScale: CGFloat = 1.25
+    private var lensTimer: Timer?
+    private var lensMonitor: Any?
+
+    /// The control AppKit builds for the tab toolbar group (nil when the item is in the overflow menu).
+    var tabControl: NSSegmentedControl? {
+        func find(_ v: NSView) -> NSSegmentedControl? {
+            if let c = v as? NSSegmentedControl, c.segmentCount == MainTab.allCases.count { return c }
+            for sub in v.subviews { if let c = find(sub) { return c } }
+            return nil
+        }
+        return window?.contentView?.superview.flatMap(find)
+    }
+
+    private func watchLensDrags() {
+        lensMonitor = NSEvent.addLocalMonitorForEvents(matching: .leftMouseDown) { [weak self] e in
+            if let self, e.window === window, let c = tabControl, c.bounds.contains(c.convert(e.locationInWindow, from: nil)) {
+                let x = c.convert(e.locationInWindow, from: nil).x, seg = c.bounds.width / CGFloat(MainTab.allCases.count)
+                lensDrag = (x, (min(max((x / seg).rounded(.down), 0), CGFloat(MainTab.allCases.count - 1)) + 0.5) * seg)
+                lensTimer?.invalidate()
+                let t = Timer(timeInterval: 1.0 / 60, repeats: true) { [weak self] _ in MainActor.assumeIsolated { self?.lensTick() } }
+                RunLoop.main.add(t, forMode: .common)   // .common: it must also fire inside the control's tracking loop
+                lensTimer = t
+            }
+            return e
         }
     }
 
+    private func lensTick() {
+        guard NSEvent.pressedMouseButtons & 1 == 1, let c = tabControl, let w = window else {
+            lensTimer?.invalidate(); lensTimer = nil; lensDrag = nil
+            if lensX != nil { lensX = nil; refreshTabIcons() }
+            return
+        }
+        let x = c.convert(w.convertPoint(fromScreen: NSEvent.mouseLocation), from: nil).x
+        if lensX.map({ abs($0 - x) >= 0.5 }) ?? true { lensX = x; refreshTabIcons() }
+    }
+
+    /// `lens` (only while the glass lens is dragged) is the x range the lens covers, measured from the leading edge of this
+    /// icon's segment: the part of the glyph inside it is drawn in the accent colour.
     /// Redraws `image` as a plain bitmap-backed image: accent-coloured when active, template otherwise. Both states go through
     /// here because the toolbar draws a symbol image larger than the same glyph redrawn, which made the active icon look smaller.
     /// `badge` (Changes tab only) > 0 adds a red count pill (max "99+") that hangs off the glyph's top-right corner. A template image can't keep
     /// the red, so a badged icon draws its glyph in labelColor itself.
-    static func tabIcon(_ image: NSImage, active: Bool, badge: Int? = nil) -> NSImage {
+    static func tabIcon(_ image: NSImage, active: Bool, badge: Int? = nil, lens: (lo: CGFloat, hi: CGFloat, segment: CGFloat, height: CGFloat)? = nil) -> NSImage {
         let font = NSFont.monospacedDigitSystemFont(ofSize: 9, weight: .bold)
         func pillSize(_ s: String) -> NSSize { NSSize(width: max(13, ceil((s as NSString).size(withAttributes: [.font: font]).width) + 7), height: 13) }
         let count = badge ?? 0
@@ -159,11 +224,24 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, NSToolba
         let size = badge == nil ? image.size : NSSize(width: image.size.width + pillSize("99+").width - overlap, height: image.size.height)
         // Glyph + pill centred together, so a glyph without a badge sits in the middle of its segment.
         let glyphX = ((size.width - image.size.width - max(0, pill.width - overlap)) / 2).rounded()
+        // The icon sits centred in its segment: the lens range in this image's own coordinates, or nil when the lens does not touch it.
+        // The lens is a capsule, vertically centred on the icon; only the part of it that crosses this image matters.
+        let tinted: NSRect? = lens.flatMap { l in
+            let origin = (l.segment - size.width) / 2
+            let r = NSRect(x: l.lo - origin, y: (size.height - l.height) / 2, width: l.hi - l.lo, height: l.height)
+            return r.maxX > 0 && r.minX < size.width ? r : nil
+        }
         let out = NSImage(size: size, flipped: false) { rect in
             image.draw(in: NSRect(origin: NSPoint(x: glyphX, y: 0), size: image.size))
-            if active || count > 0 {
+            if active || count > 0 || tinted != nil {
                 (active ? NSColor.controlAccentColor : NSColor.labelColor).set()
                 rect.fill(using: .sourceAtop)
+                if let tinted {
+                    NSColor.controlAccentColor.set()
+                    NSGraphicsContext.current?.compositingOperation = .sourceAtop
+                    NSBezierPath(roundedRect: tinted, xRadius: tinted.height / 2, yRadius: tinted.height / 2).fill()
+                    NSGraphicsContext.current?.compositingOperation = .sourceOver
+                }
             }
             guard count > 0 else { return true }
             let r = NSRect(x: glyphX + image.size.width - overlap, y: size.height - pill.height, width: pill.width, height: pill.height)
@@ -177,7 +255,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, NSToolba
                                     withAttributes: [.font: font, .foregroundColor: NSColor.white])
             return true
         }
-        out.isTemplate = !active && count == 0
+        out.isTemplate = !active && count == 0 && tinted == nil
         out.accessibilityDescription = count > 0
             ? String(localized: "Changes, \(count) uncommitted files", comment: "Accessibility label for the Changes toolbar icon with a count")
             : image.accessibilityDescription
@@ -228,7 +306,12 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, NSToolba
     func windowDidMove(_ notification: Notification) { Workspace.shared.save() }
     func windowDidEndLiveResize(_ notification: Notification) { Workspace.shared.save() }
 
-    func windowWillClose(_ notification: Notification) { Workspace.shared.closed(self) }
+    func windowWillClose(_ notification: Notification) {
+        lensTimer?.invalidate()
+        if let lensMonitor { NSEvent.removeMonitor(lensMonitor) }
+        lensMonitor = nil
+        Workspace.shared.closed(self)
+    }
 
     /// The tab bar's "+" button and ⌘T: pick a repository to open as a new tab.
     @objc override func newWindowForTab(_ sender: Any?) { WelcomeWindowController.shared.show() }
