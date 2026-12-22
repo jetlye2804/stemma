@@ -6,7 +6,7 @@ The module contract (file ownership, core API, UI, safety and localization rules
 
 Status: ✅ done · 🚧 in progress · ⏳ planned · 💤 backlog (not scheduled)
 
-**Now:** 1.3.6 (30) — the icon under the toolbar's glass lens takes the accent colour while the lens is dragged. 1.3.5 (29) was the first public release on GitHub: a repo that breaks while its window tab is in the background no longer brings that tab to the front; each comment in Issues and Pull Requests folds with a chevron; diff highlighting moved from shiki-swift to SwiftHighlight (about 100 times faster in the benchmark); UI suite last run green at 1.1.4 (19/19); next Developer ID signing + notarization.
+**Now:** 1.3.7 (31) — the editor list shows Grok Build (the new name of Cursor) with its new icon; the pull request alert and the repository switcher say so when the GitHub CLI is not installed. 1.3.6 (30): the icon under the toolbar's glass lens takes the accent colour while the lens is dragged. 1.3.5 (29) was the first public release on GitHub: a repo that breaks while its window tab is in the background no longer brings that tab to the front; each comment in Issues and Pull Requests folds with a chevron; diff highlighting moved from shiki-swift to SwiftHighlight (about 100 times faster in the benchmark); UI suite last run green at 1.1.4 (19/19); next Developer ID signing + notarization.
 
 ---
 

@@ -15,7 +15,7 @@ import AppKit
         let probe = Repo(path: w.path, name: folderName(w))
         guard let app = InstalledApps.editor(for: probe) else {
             Task { await Alerts.ask(String(localized: "No supported editor found", comment: "Alert title"),
-                                      String(localized: "Install an editor such as Visual Studio Code, Cursor or Xcode, then choose it in Settings > Integrations.", comment: "Alert message"), on: window) }
+                                      String(localized: "Install an editor such as Visual Studio Code, Grok Build or Xcode, then choose it in Settings > Integrations.", comment: "Alert message"), on: window) }
             return
         }
         open(w, with: app.url, window: window)

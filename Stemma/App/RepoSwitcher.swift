@@ -204,7 +204,9 @@ private final class SwitcherTable: NSTableView {
         } else {
             switch remoteState {
             case .loading: empty.stringValue = String(localized: "Loading…", comment: "Repository switcher GitHub tab while loading")
-            case .unavailable: empty.stringValue = String(localized: "Sign in to GitHub in Settings › Account to see your repositories.", comment: "Repository switcher GitHub tab without gh sign-in")
+            case .unavailable: empty.stringValue = GH.isInstalled
+                ? String(localized: "Sign in to GitHub in Settings › Account to see your repositories.", comment: "Repository switcher GitHub tab without gh sign-in")
+                : String(localized: "Install the GitHub CLI (brew install gh), then sign in from Settings.", comment: "Repository switcher GitHub tab when gh is not installed")
             case .loaded: empty.stringValue = String(localized: "No repositories on GitHub", comment: "Repository switcher GitHub tab empty state")
             }
         }

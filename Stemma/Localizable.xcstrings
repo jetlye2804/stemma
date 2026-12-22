@@ -6663,7 +6663,7 @@
       }
     },
     "GitHub CLI not found" : {
-      "comment" : "Empty state or section text\nEmpty state title\nTitle or description text",
+      "comment" : "Alert title when gh is not installed\nEmpty state or section text\nEmpty state title\nTitle or description text",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -7240,19 +7240,19 @@
         }
       }
     },
-    "Install an editor such as Visual Studio Code, Cursor or Xcode, then choose it in Settings > Integrations." : {
+    "Install an editor such as Visual Studio Code, Grok Build or Xcode, then choose it in Settings > Integrations." : {
       "comment" : "Alert message",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请安装 Visual Studio Code、Cursor 或 Xcode 等编辑器，然后在“设置”>“集成”中选取它。"
+            "value" : "请安装 Visual Studio Code、Grok Build 或 Xcode 等编辑器，然后在“设置”>“集成”中选取它。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "請安裝 Visual Studio Code、Cursor 或 Xcode 等編輯器，然後在「設定」>「整合」中選擇它。"
+            "value" : "請安裝 Visual Studio Code、Grok Build 或 Xcode 等編輯器，然後在「設定」>「整合」中選擇它。"
           }
         }
       }
@@ -7309,7 +7309,7 @@
       }
     },
     "Install the GitHub CLI (brew install gh), then sign in from Settings." : {
-      "comment" : "Empty state explanation",
+      "comment" : "Alert text when gh is not installed\nEmpty state explanation\nRepository switcher GitHub tab when gh is not installed",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {

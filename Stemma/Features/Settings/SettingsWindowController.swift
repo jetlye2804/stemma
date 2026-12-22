@@ -278,7 +278,7 @@ private final class IntegrationsSettingsPane: SettingsPane {
                 get.controlSize = .small
                 get.toolTip = app.download.absoluteString
                 // Bundled 64px logos (AppIcons/appicon-<key>.png); dashed placeholder if one is missing.
-                let key = ["IntelliJ IDEA": "intellij", "Sublime Text": "sublime", "VS Code": "vscode", "Android Studio": "androidstudio"][app.name] ?? app.name.lowercased()
+                let key = ["IntelliJ IDEA": "intellij", "Sublime Text": "sublime", "VS Code": "vscode", "Android Studio": "androidstudio", "Grok Build": "grokbuild"][app.name] ?? app.name.lowercased()
                 if let logo = Bundle.main.image(forResource: "appicon-\(key)") {
                     logo.size = NSSize(width: 24, height: 24)
                     return FormRow(icon: logo, title: app.name, control: get)

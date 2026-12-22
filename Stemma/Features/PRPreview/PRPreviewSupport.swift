@@ -103,8 +103,10 @@ nonisolated extension GitClient {
         Task {
             guard let (repo, slug) = await githubRepo(on: window) else { return }
             guard GH.isInstalled, await GH.isLoggedIn() else {
-                let r = await Alerts.ask(String(localized: "Sign in to GitHub", comment: "Alert title"),
-                                           String(localized: "Creating a pull request uses your GitHub CLI account. Sign in from Settings first.", comment: "Alert text"),
+                let installed = GH.isInstalled   // without gh the alert must say so: "Sign in" alone sends the user in a circle
+                let r = await Alerts.ask(installed ? String(localized: "Sign in to GitHub", comment: "Alert title") : String(localized: "GitHub CLI not found", comment: "Alert title when gh is not installed"),
+                                           installed ? String(localized: "Creating a pull request uses your GitHub CLI account. Sign in from Settings first.", comment: "Alert text")
+                                                     : String(localized: "Install the GitHub CLI (brew install gh), then sign in from Settings.", comment: "Alert text when gh is not installed"),
                                            buttons: [String(localized: "Sign in…", comment: "Button"), String(localized: "Cancel", comment: "Button")], on: window)
                 if r == 0 { SettingsWindowController.shared.show(paneIndex: 2) }
                 return

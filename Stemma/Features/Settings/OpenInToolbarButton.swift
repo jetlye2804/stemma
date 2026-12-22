@@ -14,7 +14,7 @@ enum InstalledApps {
     typealias Known = (name: String, ids: [String], download: String?)
     private static let editorIDs: [Known] = [
         ("VS Code", ["com.microsoft.VSCode"], "https://code.visualstudio.com"),
-        ("Cursor", ["com.todesktop.230313mzl4w4u92"], "https://cursor.com"),
+        ("Grok Build", ["com.todesktop.230313mzl4w4u92"], "https://cursor.com/download"),   // Cursor until 2026-11-30: same bundle ID, download still on cursor.com
         ("Antigravity", ["com.google.antigravity", "com.google.antigravity-ide"], "https://antigravity.google"),
         ("Windsurf", ["com.exafunction.windsurf"], "https://windsurf.com"),
         ("Kiro", ["dev.kiro.desktop"], "https://kiro.dev"),
@@ -172,7 +172,7 @@ extension MainWindowController {
         let picked = rep.flatMap { InstalledApps.app($0) }
         guard let app = picked ?? InstalledApps.editor(for: repo) else {
             let r = Alerts.modal(String(localized: "No supported editor found", comment: "Alert title"),
-                                 String(localized: "Install an editor such as Visual Studio Code, Cursor or Xcode, then choose it in Settings > Integrations.", comment: "Alert message"),
+                                 String(localized: "Install an editor such as Visual Studio Code, Grok Build or Xcode, then choose it in Settings > Integrations.", comment: "Alert message"),
                                  buttons: [String(localized: "Open Settings", comment: "Button title"), String(localized: "Cancel", comment: "Button title")])
             if r == 0 { SettingsWindowController.shared.show(paneIndex: 3) }
             return

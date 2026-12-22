@@ -6,7 +6,7 @@ Stemma 是一款 macOS 原生 Git 用戶端。它把 GitHub Desktop 的日常工
 
 ![Stemma 在示範儲存庫上的圖譜畫面：側邊欄裡的分支、遠端和標籤，以及提交圖譜](docs/screenshot-graph.zh-TW.png)
 
-目前版本：1.3.6 (30)。請到 [Releases 頁面](https://github.com/jetlye2804/stemma/releases/latest)下載。這個版本沒有經過 Apple 公證，所以 macOS 會擋下第一次開啟。開啟方式請看[安裝](#安裝)一節。
+目前版本：1.3.7 (31)。請到 [Releases 頁面](https://github.com/jetlye2804/stemma/releases/latest)下載。這個版本沒有經過 Apple 公證，所以 macOS 會擋下第一次開啟。開啟方式請看[安裝](#安裝)一節。
 
 ## 為什麼做 Stemma
 

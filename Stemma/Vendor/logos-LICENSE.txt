@@ -7,7 +7,7 @@ The Objective-C, Rails, Hugo and Jekyll icons (objc.svg, rails.svg, hugo.svg, je
 The Express icon (express.svg) comes from Simple Icons (https://github.com/simple-icons/simple-icons), CC0 1.0 Universal.
 
 Editor and terminal icons in Stemma/AppIcons (appicon-*.png) are 64-pixel copies of the app icons of these apps:
-Alacritty, Android Studio, Antigravity, BBEdit, Cursor, Ghostty, GoLand, IntelliJ IDEA, iTerm2, Kiro, kitty, Nova,
+Alacritty, Android Studio, Antigravity, BBEdit, Ghostty, GoLand, Grok Build (Cursor until 2026), IntelliJ IDEA, iTerm2, Kiro, kitty, Nova,
 PhpStorm, PyCharm, Rider, Sublime Text, Trae, Visual Studio Code, VSCodium, Warp, WebStorm, WezTerm, Windsurf,
 Xcode and Zed.
 Each icon is the property and the trademark of its owner. The MIT License of Stemma does not apply to these icons.
