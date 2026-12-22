@@ -114,8 +114,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                         let w = NSWindow(contentRect: v.frame, styleMask: [.titled], backing: .buffered, defer: false)
                         w.contentView = v; w.orderFront(nil)
                         let body = (try? String(contentsOfFile: UserDefaults.standard.string(forKey: "snapshotHTML") ?? "", encoding: .utf8)) ?? ""
-                        v.show(html: GHHTML.document([GHSection(title: "Description", entries: [GHEntry(login: "", raw: "", html: body)], plain: true, emptyNote: "")]))
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 3) { v.debugSnapshot(to: (path as NSString).deletingPathExtension + "-mermaid.png") { exit(0) } }
+                        var sections = [GHSection(title: "Description", entries: [GHEntry(login: "", raw: "", html: body)], plain: true, emptyNote: "")]
+                        if UserDefaults.standard.bool(forKey: "snapshotComments") {   // -snapshotComments YES [-snapshotFold YES]: two comment cards, the first one folded
+                            sections.append(GHSection(title: "Comments", entries: ["first", "second"].map { GHEntry(login: "qa-\($0)", date: Date(timeIntervalSinceNow: -3600), raw: "", html: "<p>The \($0) comment.</p><p>A second paragraph, so that folding changes the height.</p>") }, emptyNote: ""))
+                        }
+                        v.show(html: GHHTML.document(sections))
+                        if UserDefaults.standard.bool(forKey: "snapshotFold") { DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { v.debugFoldFirst() } }
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 3) { print("GHVIEW height=\(Int(v.debugHeight))"); v.debugSnapshot(to: (path as NSString).deletingPathExtension + "-mermaid.png") { exit(0) } }
                     case "prdiff":   // PR tab, key window: All filter, select PRs in Diff mode, scroll each (repro for the Diff crash)
                         wc.select(.pullRequests)
                         NSApp.activate(ignoringOtherApps: true); wc.window?.makeKeyAndOrderFront(nil)
@@ -152,6 +157,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                     case "clone": AddRepoFlow.clone(on: wc.window)
                     case "newrepo": AddRepoFlow.create(on: wc.window)
                     case "settings": SettingsWindowController.shared.show(paneIndex: UserDefaults.standard.integer(forKey: "snapshotPane"))
+                    case "bgerror":   // self-check: a repo that breaks while its window tab is in the background must not put a sheet (and so its window) on screen.
+                        // Run with -snapshotTab 2 -snapshotDelay 15 and move the first repo's .git away from outside within 4 s.
+                        guard let other = RepoStore.shared.repos.first(where: { $0.id != wc.repo?.id }) else { break }
+                        Workspace.shared.open(other)   // the first repo's tab is now in the background
+                        @MainActor func state(_ s: String) { print("BGERROR \(s): selectedTab=\(wc.window?.tabGroup?.selectedWindow === wc.window) isVisible=\(wc.window?.isVisible == true) onScreen=\(wc.window?.occlusionState.contains(.visible) == true) sheet=\(wc.window?.attachedSheet != nil)") }
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 4) { state("before"); wc.repo?.notifyChanged() }
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 7) { state("background"); wc.window.map { w in
+                            w.tabGroup?.selectedWindow = w; w.makeKeyAndOrderFront(nil)
+                            // macOS may refuse to activate a test app, and then the window never becomes key: post what a user's click on the tab posts.
+                            if !w.isKeyWindow { NotificationCenter.default.post(name: NSWindow.didBecomeKeyNotification, object: w) }
+                        } }
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 10) { state("selected"); exit(0) }
                     case "tabs":   // a worktree tab next to its main repo (tab titles)
                         for n in ["shop", "wt-merged-dirty"] { if let r = RepoStore.shared.repos.first(where: { $0.name == n }) { Workspace.shared.open(r) } }
                     default: break

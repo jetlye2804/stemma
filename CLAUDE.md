@@ -1,6 +1,6 @@
 # Stemma
 
-Lightweight macOS Git client (SourceTree + GitHub Desktop). Pure Swift 6 + AppKit. **No SwiftUI, no Catalyst, no third-party dependencies** — sole approved exception: [shiki-swift](https://github.com/fayazara/shiki-swift) (MIT, pinned exactly), `Shiki` product only, for syntax highlighting inside `DiffView`; and bundled [mermaid.js](https://github.com/mermaid-js/mermaid) (MIT, `Stemma/Vendor/mermaid.min.js`, 12.4.0 from the npm tarball, integrity-checked), run only by `GHRenderedView` in an isolated script world to draw Mermaid diagrams in issue/PR bodies — never loaded from a CDN. macOS 27 minimum, Liquid Glass, SF Symbols.
+Lightweight macOS Git client (SourceTree + GitHub Desktop). Swift 6, **mainly AppKit**. SwiftUI is allowed only where it is needed (today no Stemma source file imports it; the SwiftHighlight package links it). **No Catalyst, no UIKit.** Third-party code comes in as Swift packages (SPM) pinned to an exact version, with a license that is compatible with MIT; ask the owner before you add one. Current packages: [SwiftHighlight](https://github.com/CreatureSurvive/SwiftHighlight) 1.0.0 (MIT) for syntax highlighting inside `DiffView`. One more exception: bundled [mermaid.js](https://github.com/mermaid-js/mermaid) (MIT, `Stemma/Vendor/mermaid.min.js`, 12.4.0 from the npm tarball, integrity-checked), run only by `GHRenderedView` in an isolated script world to draw Mermaid diagrams in issue/PR bodies — never loaded from a CDN. macOS 27 minimum, Liquid Glass, SF Symbols.
 
 ## Build / run / verify
 ```sh
@@ -51,7 +51,7 @@ Snapshot artifacts to ignore (not bugs): source-list selection renders as a blac
 - Liquid Glass: use standard components (toolbar, sidebar split item, `NSButton.bezelStyle = .glass`, `NSGlassEffectView`, `NSGlassEffectContainerView`, `NSSplitViewItem` accessories). Verify any new AppKit API exists in the SDK before using it:
   `grep -rn "Symbol" $(xcrun --sdk macosx --show-sdk-path)/System/Library/Frameworks/AppKit.framework/Headers`
 - Errors: surface to the user (`RepoViewController.present(error:)` or `NSAlert(error:)`), never swallow failures of mutating git operations.
-- Keep it lean: no protocols with one implementation, no speculative config, no new dependencies.
+- Keep it lean: no protocols with one implementation, no speculative config, no new dependency without the owner's approval.
 
 ## Core API (owned by foundation; do not modify — ask instead)
 - `Shell.run(exe, args, cwd:, env:, stdin:, onStderrLine:) async throws -> Shell.Result` — env has PATH extended, `GIT_TERMINAL_PROMPT=0`, `GIT_EDITOR=true`, `GIT_OPTIONAL_LOCKS=0`. **Cancelling the calling Task terminates the process** and throws `CancellationError` (use this for Cancel buttons — keep the Task and call `.cancel()`; never pkill).

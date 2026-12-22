@@ -1,5 +1,5 @@
 import AppKit
-import Shiki
+import SwiftHighlight
 
 /// One code row of a diff, as rendered by `DiffView` (`loc` = UTF-16 offset of `text` in the text storage).
 nonisolated struct DiffCodeLine: Sendable {
@@ -23,101 +23,82 @@ nonisolated struct DiffSpan: Sendable {
     let bold: Bool, italic: Bool
 }
 
-/// Shiki-backed tokenizer for diff code. Everything here is pure + thread-safe; call off the main actor.
+/// SwiftHighlight-backed tokenizer for diff code. Everything here is pure + thread-safe; call off the main actor.
 ///
 /// Approach (two-sided): per hunk, the "new side" (context + added lines) and the "old side"
-/// (context + removed lines) are tokenized as two separate blocks so multi-line constructs resolve correctly;
+/// (context + removed lines) are tokenized as two separate runs so multi-line constructs resolve correctly;
 /// context and added rows take colours from the new side, removed rows from the old side.
-/// `grammarState` is carried hunk-to-hunk per side (a heuristic: the lines between hunks are unseen).
+/// The line state is carried hunk-to-hunk per side (a heuristic: the lines between hunks are unseen).
 nonisolated enum DiffHighlighter {
     static let maxFileBytes = 1_500_000
     static let maxLineLength = 5_000
 
-    // ponytail: one shared instance; a failed init (missing assets) just disables highlighting.
-    private static let shared = try? ShikiHighlighter(defaultTheme: "github-light")
-
+    /// File names and extensions SwiftHighlight does not know, mapped to the closest language it has.
     private static let languageByFilename: [String: String] = [
-        "dockerfile": "docker", "podfile": "ruby", "gemfile": "ruby", "rakefile": "ruby", "fastfile": "ruby",
-        "appfile": "ruby", "brewfile": "ruby", "vagrantfile": "ruby", "makefile": "makefile", "gnumakefile": "makefile",
-        ".gitignore": "shellscript", ".gitattributes": "shellscript", ".dockerignore": "shellscript",
-        ".bashrc": "shellscript", ".zshrc": "shellscript", ".profile": "shellscript", ".env": "dotenv",
-        "cmakelists.txt": "cmake", "package.swift": "swift", "go.mod": "go",
-        ".gitmodules": "ini", ".editorconfig": "ini",
+        ".gitignore": "shell", ".gitattributes": "shell", ".dockerignore": "shell", "go.mod": "go",
     ]
     private static let languageByExtension: [String: String] = [
-        "h": "c", "m": "objective-c", "mm": "objective-cpp", "podspec": "ruby", "gemspec": "ruby", "rake": "ruby",
-        "xcconfig": "properties", "entitlements": "xml", "plist": "xml", "storyboard": "xml", "xib": "xml",
-        "xcstrings": "json", "strings": "properties", "env": "dotenv", "gradle": "groovy", "kts": "kotlin",
-        "mjs": "javascript", "cjs": "javascript", "htm": "html", "sh": "shellscript", "zsh": "shellscript",
-        "bash": "shellscript", "rs": "rust", "kt": "kotlin", "cc": "cpp", "cxx": "cpp", "hpp": "cpp", "hh": "cpp",
-        "gql": "graphql", "tf": "terraform",
+        "xcconfig": "ini", "strings": "ini", "xcstrings": "json", "gradle": "java", "groovy": "java", "astro": "html", "twig": "html",
     ]
 
-    /// Shiki language id for a repo-relative path, or nil for plain text. `sample` disambiguates `.h` (C vs Objective-C).
-    static func language(forPath path: String, sample: String = "") -> String? {
-        guard let h = shared else { return nil }
+    /// The language for a repo-relative path, or nil for plain text.
+    static func language(forPath path: String) -> Language? {
         let name = (path as NSString).lastPathComponent.lowercased()
-        var cand = languageByFilename[name]
-        if cand == nil {
-            let ext = (name as NSString).pathExtension
-            guard !ext.isEmpty else { return nil }
-            if ext == "h", ["@interface", "@property", "@end", "NS_ASSUME_NONNULL"].contains(where: sample.contains) {
-                cand = "objective-c"
-            } else { cand = languageByExtension[ext] ?? ext }
+        if let id = languageByFilename[name] ?? languageByExtension[(name as NSString).pathExtension] {
+            return LanguageRegistry.shared.language(named: id)
         }
-        guard let c = cand, (try? h.codeToTokens("a", language: c, theme: "github-light")) != nil else { return nil }
-        return c
+        return LanguageRegistry.shared.language(forPath: path)
     }
 
     static func spans(for job: DiffFileJob, dark: Bool) -> [DiffSpan] {
-        guard let h = shared, job.bytes <= maxFileBytes else { return [] }
-        let sample = job.hunks.first.map { $0.prefix(40).map(\.text).joined(separator: "\n") } ?? ""
-        guard let lang = language(forPath: job.path, sample: sample) else { return [] }
-        let theme = dark ? "github-dark" : "github-light"
-        let opts = TokenizeWithThemeOptions(tokenizeMaxLineLength: maxLineLength)
+        guard job.bytes <= maxFileBytes, let lang = language(forPath: job.path) else { return [] }
+        let theme = dark ? AdaptiveTheme.github.dark : AdaptiveTheme.github.light
+        let plain = theme.defaultStyle
+        var styles: [Scope: ResolvedStyle] = [:]
         var out: [DiffSpan] = []
-        var newState: (any GrammarState)?, oldState: (any GrammarState)?
+        let newSide = LineTokenizer(language: lang), oldSide = LineTokenizer(language: lang)
 
-        /// Tokenizes `lines` as one block and appends spans for those matching `emit`.
-        func run(_ lines: [DiffCodeLine], state: inout (any GrammarState)?, emit: (DiffCodeLine) -> Bool) {
-            guard !lines.isEmpty, !Task.isCancelled,
-                  let r = try? h.codeToTokens(lines.map(\.text).joined(separator: "\n"), language: lang, theme: theme, options: opts, grammarState: state),
-                  r.tokens.count == lines.count else { return }
-            state = r.grammarState
-            let fg = r.fg.flatMap(parse)
-            var start = 0
-            for (i, line) in lines.enumerated() {
-                defer { start += line.text.utf16.count + 1 }
-                guard emit(line) else { continue }
-                for t in r.tokens[i] {
-                    let col = t.offset - start
-                    let len = t.content.utf16.count
-                    guard col >= 0, len > 0, col + len <= line.text.utf16.count,
-                          t.content.contains(where: { !$0.isWhitespace }) else { continue }
-                    let fs = t.fontStyle ?? []
-                    let rgb = t.color.flatMap(parse)
-                    if rgb == fg, fs.isEmpty { continue }   // default colour + plain style: already what the text storage shows
-                    out.append(DiffSpan(range: NSRange(location: line.loc + col, length: len),
-                                        rgba: rgb == fg ? nil : rgb,
-                                        bold: fs.contains(.bold), italic: fs.contains(.italic)))
+        /// Tokenizes `lines` in order on one side and appends spans for those matching `emit`.
+        func run(_ lines: [DiffCodeLine], on side: LineTokenizer, emit: (DiffCodeLine) -> Bool) {
+            for line in lines {
+                let utf8Count = line.text.utf8.count
+                guard utf8Count <= maxLineLength else { continue }   // a very long line keeps the state of the line before it
+                let tokens = side.tokenize(line.text)
+                guard emit(line), !tokens.isEmpty else { continue }
+                let map = utf8Count == line.text.utf16.count ? nil : utf16Offsets(line.text)   // nil = ASCII: the offsets are equal
+                for t in tokens {
+                    let st = styles[t.scope] ?? { let v = theme.style(for: t.scope); styles[t.scope] = v; return v }()
+                    let sameColor = st.foreground == plain.foreground
+                    if sameColor, !st.bold, !st.italic { continue }   // default colour + plain style: already what the text storage shows
+                    let lo = map?[t.range.lowerBound] ?? t.range.lowerBound, hi = map?[t.range.upperBound] ?? t.range.upperBound
+                    guard hi > lo else { continue }
+                    let c = st.foreground
+                    out.append(DiffSpan(range: NSRange(location: line.loc + lo, length: hi - lo),
+                                        rgba: sameColor ? nil : UInt32(c.red) << 24 | UInt32(c.green) << 16 | UInt32(c.blue) << 8 | UInt32(c.alpha),
+                                        bold: st.bold, italic: st.italic))
                 }
             }
         }
         for hunk in job.hunks {
             if Task.isCancelled { break }
-            run(hunk.filter { $0.kind != .removed }, state: &newState) { $0.kind != .removed }
+            run(hunk.filter { $0.kind != .removed }, on: newSide) { _ in true }
             if hunk.contains(where: { $0.kind == .removed }) {
-                run(hunk.filter { $0.kind != .added }, state: &oldState) { $0.kind == .removed }
+                run(hunk.filter { $0.kind != .added }, on: oldSide) { $0.kind == .removed }
             }
         }
         return out
     }
 
-    /// "#RRGGBB" or "#RRGGBBAA" -> 0xRRGGBBAA
-    private static func parse(_ hex: String) -> UInt32? {
-        var s = Substring(hex)
-        if s.hasPrefix("#") { s = s.dropFirst() }
-        guard s.count == 6 || s.count == 8, let v = UInt32(s, radix: 16) else { return nil }
-        return s.count == 6 ? v << 8 | 0xFF : v
+    /// UTF-16 offset for each UTF-8 offset of `s` (token ranges are UTF-8, the text storage counts UTF-16).
+    private static func utf16Offsets(_ s: String) -> [Int] {
+        var map: [Int] = []
+        map.reserveCapacity(s.utf8.count + 1)
+        var u16 = 0
+        for scalar in s.unicodeScalars {
+            for _ in 0..<UTF8.width(scalar) { map.append(u16) }
+            u16 += UTF16.width(scalar)
+        }
+        map.append(u16)
+        return map
     }
 }

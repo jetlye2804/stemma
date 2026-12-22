@@ -48,6 +48,7 @@ final class GHRenderedView: NSView, WKNavigationDelegate {
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         measure()
         let g = generation
+        web.evaluateJavaScript("document.addEventListener('toggle', () => { location.href = 'stemma-measure:' }, true); 0", in: nil, in: .defaultClient)
         if hasMermaid { renderMermaid(generation: g) }
         for delay in [0.4, 1.2, 3.0] {
             DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in if self?.generation == g { self?.measure() } }
@@ -85,6 +86,8 @@ final class GHRenderedView: NSView, WKNavigationDelegate {
     """
 
     #if DEBUG
+    var debugHeight: CGFloat { heightC.constant }
+    func debugFoldFirst() { web.evaluateJavaScript("document.querySelector('details.card').open = false; 0", in: nil, in: .defaultClient) }
     func debugSnapshot(to path: String, done: @escaping @MainActor () -> Void) {
         web.takeSnapshot(with: nil) { img, _ in
             if let t = img?.tiffRepresentation, let png = NSBitmapImageRep(data: t)?.representation(using: .png, properties: [:]) { try? png.write(to: URL(fileURLWithPath: path)) }
@@ -94,7 +97,8 @@ final class GHRenderedView: NSView, WKNavigationDelegate {
     #endif
 
     private func measure() {
-        web.evaluateJavaScript("document.documentElement.scrollHeight") { [weak self] v, _ in
+        // The body's height, not the document's: the document is never shorter than the view, so the view could not shrink.
+        web.evaluateJavaScript("document.body.scrollHeight") { [weak self] v, _ in
             guard let self, let h = (v as? NSNumber)?.doubleValue else { return }
             let target = ceil(CGFloat(h))
             if abs(self.heightC.constant - target) > 0.5 { self.heightC.constant = target }
@@ -103,6 +107,7 @@ final class GHRenderedView: NSView, WKNavigationDelegate {
 
     func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction,
                  decisionHandler: @escaping @MainActor @Sendable (WKNavigationActionPolicy) -> Void) {
+        if navigationAction.request.url?.scheme == "stemma-measure" { decisionHandler(.cancel); measure(); return }   // a comment folded or unfolded
         if let url = navigationAction.request.url, url.scheme == "stemma-mermaid" {   // diagram click → zoom window
             decisionHandler(.cancel)
             let js = "document.getElementById(\(GHMermaidWindow.jsString(url.absoluteString.dropFirst("stemma-mermaid:".count))))?.outerHTML"
@@ -202,7 +207,7 @@ enum GHHTML {
                 meta += "<b>\(escape(e.login))</b>"
                 if let b = e.badge { meta += "<span class=\"badge\">\(escape(b))</span>" }
                 if let d = e.date { meta += "<span class=\"date\">\(escape(GHKit.relative(d)))</span>" }
-                body += "<div class=\"card\"><div class=\"meta\">\(meta)</div><div class=\"md\">\(content)</div></div>"
+                body += "<details class=\"card\" open><summary class=\"meta\">\(meta)</summary><div class=\"md\">\(content)</div></details>"
             }
         }
         return "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"color-scheme\" content=\"light dark\"><style>\(css(accent: hex(.controlAccentColor)))</style></head><body>\(body)</body></html>"
@@ -212,6 +217,7 @@ enum GHHTML {
     :root{color-scheme:light dark;--fg:#1f2328;--muted:#656d76;--border:#d0d7de;--code:rgba(129,139,152,.14);--card:rgba(0,0,0,.04);--zebra:rgba(0,0,0,.035);--accent:\(accent)}
     @media (prefers-color-scheme:dark){:root{--fg:#e6edf3;--muted:#8d96a0;--border:#3d444d;--code:rgba(110,118,129,.35);--card:rgba(255,255,255,.06);--zebra:rgba(255,255,255,.05)}}
     html,body{margin:0;padding:0;background:transparent;color:var(--fg);font:12px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased}
+    body{display:flow-root}
     a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
     .sec{font-size:13px;font-weight:600;margin:16px 0 8px}.sec:first-child{margin-top:0}
     .muted{color:var(--muted);margin:0 0 12px}
@@ -229,7 +235,10 @@ enum GHHTML {
     ul.contains-task-list{list-style:none;padding-left:4px}.task-list-item input{margin:0 6px 0 0;vertical-align:middle;pointer-events:none}
     hr{border:0;border-top:1px solid var(--border);margin:16px 0}
     .card{background:var(--card);border-radius:8px;padding:10px 12px;margin:0 0 12px}
-    .meta{display:flex;align-items:center;gap:6px;margin-bottom:6px}.meta .date{color:var(--muted);font-size:11px}
+    .meta{display:flex;align-items:center;gap:6px;margin-bottom:6px;cursor:default;list-style:none}.meta .date{color:var(--muted);font-size:11px}
+    .meta::-webkit-details-marker{display:none}.meta:focus{outline:none}.meta:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+    .meta::after{content:"";width:6px;height:6px;margin:0 4px 2px auto;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(-45deg);transition:transform .15s}
+    .card[open]>.meta::after{transform:rotate(45deg)}.card:not([open])>.meta{margin-bottom:0}
     .avatar{width:20px;height:20px;border-radius:50%}
     .badge{font-size:11px;font-weight:600;padding:1px 7px;border-radius:9px;background:var(--code)}
     """ }

@@ -1,13 +1,13 @@
 {
-  "originHash" : "04e9d091faa62ef434c8b8f536934def549a400072d4731fd6792981eee02578",
+  "originHash" : "7d9f770b59fd0c610bf80cc3711d6e04ac544a5f180fc87f886d06d43cd0ce64",
   "pins" : [
     {
-      "identity" : "shiki-swift",
+      "identity" : "swifthighlight",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/fayazara/shiki-swift.git",
+      "location" : "https://github.com/CreatureSurvive/SwiftHighlight.git",
       "state" : {
-        "revision" : "05563c884a83611bfb838a1c90550a1e8e576600",
-        "version" : "0.1.2"
+        "revision" : "6e405acc136ab9ee0f6584d28d73cb62a30ee246",
+        "version" : "1.0.0"
       }
     }
   ],

@@ -1,12 +1,12 @@
 # Stemma Roadmap
 
-Lightweight macOS Git client (SourceTree + GitHub Desktop) in pure Swift + AppKit, macOS 27, Liquid Glass.
+Lightweight macOS Git client (SourceTree + GitHub Desktop) in Swift, mainly AppKit, macOS 27, Liquid Glass.
 Each wave is built by parallel module agents, reviewed by a separate agent, fixed, and merged to `main`.
 The module contract (file ownership, core API, UI, safety and localization rules) is in [CLAUDE.md](CLAUDE.md).
 
 Status: ✅ done · 🚧 in progress · ⏳ planned · 💤 backlog (not scheduled)
 
-**Now:** 1.3.4 (28) — the Git Output section in error alerts keeps its width when it opens or closes; the same error from several views shows one alert, not a stack; UI suite last run green at 1.1.4 (19/19); next Developer ID signing + notarization.
+**Now:** 1.3.5 (29), the first public release on GitHub — a repo that breaks while its window tab is in the background no longer brings that tab to the front; each comment in Issues and Pull Requests folds with a chevron; diff highlighting moved from shiki-swift to SwiftHighlight (about 100 times faster in the benchmark); UI suite last run green at 1.1.4 (19/19); next Developer ID signing + notarization.
 
 ---
 
@@ -45,7 +45,7 @@ Status: ✅ done · 🚧 in progress · ⏳ planned · 💤 backlog (not schedul
 | Sidebar polish: big sections (e.g. 87 tags) start collapsed, uniform icon sizes, arrow keys navigate the Graph, stash click opens Changes | ✅ |
 | Branch list: click jumps the Graph to the branch, double-click checks out | ✅ |
 | Localization: every user-facing string through the String Catalog (en-US base), `scripts/sync-strings.sh` to sync | ✅ 533 strings |
-| Syntax highlighting in diffs via [shiki-swift](https://github.com/fayazara/shiki-swift) (242 languages, GitHub Light/Dark themes, background highlighting, layout unchanged) | ✅ (+14 MB app size) |
+| Syntax highlighting in diffs (GitHub Light/Dark themes, background highlighting, layout unchanged). 1.0 to 1.3.4: [shiki-swift](https://github.com/fayazara/shiki-swift), 242 languages, +14 MB. From 1.3.5: [SwiftHighlight](https://github.com/CreatureSurvive/SwiftHighlight) 1.0.0, 33 languages plus close matches for 7 more file types; 2,000 Swift lines take 1.3 ms, not 127 ms | ✅ |
 
 ## Wave 1.5: Multi-repo workspace ✅
 | Item | Status |
@@ -84,6 +84,8 @@ Status: ✅ done · 🚧 in progress · ⏳ planned · 💤 backlog (not schedul
 | Real GitHub QA on a scratch repo (create PR incl. draft/duplicate, issues, ETag 304s, PR states, checkout, publish) — all pass | ✅ |
 | UI test suite (19 tests) + QA_CHECKLIST.md + fixture scripts | ✅ 19/19 green (~3.5 min); found + fixed: dead branch-button clicks, commit subjects + toolbar buttons missing from VoiceOver |
 | Issues/PRs: Rendered/Raw markdown (GitHub HTML), inline images, avatars, disk cache with ETag (304s don't use rate limit), capsule filter control, left-aligned PR metadata | ✅ |
+| Background window tabs do not reload and do not show error sheets until selected (a sheet brought the tab to the front); self-check `scripts/qa-bgerror.sh` | ✅ |
+| Issues/PRs: each comment folds and unfolds with a chevron at the top right (no page JavaScript) | ✅ |
 
 ### QA
 | QA item | Status |

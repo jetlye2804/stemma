@@ -1,17 +1,59 @@
 # Stemma
 
+**English** · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
+
 Stemma is a native Git client for macOS. It combines the daily workflow of GitHub Desktop with the commit graph and sidebar of Sourcetree.
 
 ![The Graph view of Stemma on a demo repository: the sidebar with branches, remotes and tags, and the commit graph](docs/screenshot-graph.png)
 
-Current version: 1.3.4 (28). Download it from the [Releases page](https://github.com/jetlye2804/stemma/releases/latest). The build is not notarized, so macOS blocks the first open. The [Install](#install) section shows how to open it.
+Current version: 1.3.5 (29). Download it from the [Releases page](https://github.com/jetlye2804/stemma/releases/latest). The build is not notarized, so macOS blocks the first open. The [Install](#install) section shows how to open it.
 
 ## Why Stemma exists
 
-I use GitHub Desktop and Sourcetree, and I wanted one app that has the good parts of both.
+I use GitHub Desktop and Sourcetree, and I wanted one native Mac app that has the good parts of both. The numbers below are measurements, and the [Measurements](#measurements) section shows how I made them.
 
-- **GitHub Desktop** has a clear workflow, but it is an [Electron app](https://github.blog/engineering/architecture-optimization/how-four-native-developers-wrote-an-electron-app/) written in TypeScript and React. An Electron app includes its own copy of the Chromium browser and Node.js. In my use, that means three problems: the app uses a lot of memory, it starts slowly, and the app file is large. I wanted a native Mac app. Stemma.app is 28 MB, and the download is 10 MB.
-- **Sourcetree** is a native Mac app, and Atlassian still releases updates for it. But each release in 2026 is a minor release with bug fixes and security fixes. The [release notes](https://product-downloads.atlassian.com/software/sourcetree/ReleaseNotes/Sourcetree_4.2.21.html) show no adoption of Liquid Glass, and the interface looks dated on current macOS. In my opinion the app is also heavy to use.
+### GitHub Desktop
+
+GitHub Desktop has a clear workflow, but it is an [Electron app](https://github.blog/engineering/architecture-optimization/how-four-native-developers-wrote-an-electron-app/) written in TypeScript and React. An Electron app includes its own copy of the Chromium browser and Node.js. That has three costs:
+
+- **Memory**: GitHub Desktop 4.0.1 runs as 4 processes that use about 168 MB after start. Stemma runs as 1 process that uses about 33 MB.
+- **Start time**: the first window of GitHub Desktop is on screen after about 0.79 seconds. The first window of Stemma is on screen after about 0.26 seconds.
+- **Size**: the GitHub Desktop download is 556 MB, and the app is 1,212 MB on disk. The Stemma download is 8.5 MB, and the app is 18 MB on disk.
+
+### Sourcetree
+
+Sourcetree is a native AppKit app, and Atlassian still releases updates for it. These are the facts that made me want something newer:
+
+- **Only maintenance releases**: each release in 2026 is a "Minor Release" with bug fixes and security fixes, as the [release notes](https://product-downloads.atlassian.com/software/sourcetree/ReleaseNotes/Sourcetree_4.2.21.html) show.
+- **No Liquid Glass**: the release notes show no adoption of Liquid Glass. The only visual change in 2026 is a new app icon.
+- **An old baseline**: Sourcetree 4.2.21 still supports macOS 10.15, which Apple released in 2019.
+- **Size**: the download is 72 MB, and the app is 180 MB on disk. That is about 10 times the size of Stemma.
+
+Sourcetree is not heavy on memory: after start it uses 34 MB, about the same as Stemma. Its first window is on screen after about 0.45 seconds.
+
+One part is my opinion and not a measurement: the Sourcetree interface looks dated on current macOS.
+
+### Measurements
+
+| | Stemma 1.3.5 | GitHub Desktop 4.0.1 | Sourcetree 4.2.21 |
+|---|---|---|---|
+| Technology | Swift, AppKit | Electron, TypeScript, React | AppKit |
+| Download size | 8.5 MB | 556 MB | 72 MB |
+| App size on disk | 18 MB | 1,212 MB | 180 MB |
+| Processes after start | 1 | 4 | 1 |
+| Memory after start | 33 MB | 168 MB | 34 MB |
+| Time to the first window | 0.26 s | 0.79 s | 0.45 s |
+| Minimum macOS | 27 | 13 | 10.15 |
+
+How I measured, on 2026-12-22:
+
+- The Mac has an Apple M4 Pro chip, 24 GB of memory and macOS 27.3.
+- I started each app three times with an empty profile and no repository open. The table shows the middle value of the three runs.
+- "Time to the first window" is the time from process start until the first window is on screen.
+- "Memory" is the physical footprint that the macOS `footprint` tool reports, 15 seconds after start. For GitHub Desktop it is the sum of its 4 processes.
+- The first of the three starts of GitHub Desktop was the slowest (3.4 seconds) and used the most memory (300 MB).
+- GitHub Desktop has an option for an empty profile folder. For Sourcetree I used a temporary home folder as the empty profile.
+- GitHub Desktop includes its own Git (683 MB) and the Copilot CLI (194 MB). The Electron framework is 301 MB. Stemma uses the Git that is on your Mac.
 
 Stemma is not affiliated with GitHub or Atlassian.
 
@@ -22,12 +64,12 @@ Stemma is not affiliated with GitHub or Atlassian.
 - **Branches and sync**: fetch, pull, push, publish, and force push with lease. Merge with a conflict preview, rebase, and interactive rebase (reorder, reword, squash, fixup, drop).
 - **Conflicts**: a 3-way merge editor that shows current, base and incoming text, with a result you can edit.
 - **Sidebar**: branches, remotes, tags, stashes, worktrees, submodules and subtrees, each with right-click actions.
-- **GitHub**: issues and pull requests with comments, checks and review status. You can preview a pull request before you create it.
-- **Diffs**: syntax highlighting, image diffs with a before and after preview, and a guard for very large diffs.
+- **GitHub**: issues and pull requests with comments, checks and review status. You can fold each comment, and you can preview a pull request before you create it.
+- **Diffs**: syntax highlighting for 33 languages, image diffs with a before and after preview, and a guard for very large diffs.
 - **Multiple repositories**: one native window tab for each repository. Stemma restores your tabs when it starts.
 - **Add a repository**: clone from GitHub or a URL, create a new repository, or add an existing folder. Stemma detects the project type and shows its logo.
 - **Languages**: English, Simplified Chinese and Traditional Chinese.
-- **Appearance**: Light and Dark.
+- **Appearance**: Light, Dark, or the same as the system setting.
 
 ## Requirements
 
@@ -71,10 +113,10 @@ The project uses manual signing with my development team. The two overrides in t
 
 ## Technology
 
-- **Swift 6 and AppKit only.** The app does not use SwiftUI or Mac Catalyst.
+- **Swift 6 and AppKit.** No Stemma source file uses SwiftUI, and the app does not use Mac Catalyst or UIKit.
 - **Liquid Glass in the full interface**, through standard AppKit components: the toolbar, the sidebar, glass buttons and glass effect views. Icons are SF Symbols.
 - **Git through the `git` command line** and GitHub through `gh`. Stemma has no Git library of its own.
-- **One Swift package**, added through Swift Package Manager in Xcode: [shiki-swift](https://github.com/fayazara/shiki-swift) 0.1.2 (MIT, pinned to the exact version), for syntax highlighting in diffs.
+- **One Swift package**, added through Swift Package Manager: [SwiftHighlight](https://github.com/CreatureSurvive/SwiftHighlight) 1.0.0 (MIT, pinned to the exact version), for syntax highlighting in diffs. This package links SwiftUI.
 - **One bundled script**: [mermaid.js](https://github.com/mermaid-js/mermaid) 12.4.0 (MIT), which draws Mermaid diagrams in issue and pull request text. Stemma does not load it from a network.
 - About 19,000 lines of Swift in 104 files.
 
@@ -94,6 +136,7 @@ The project uses manual signing with my development team. The two overrides in t
   ```
 
 - **UI tests** are in [UITests/](UITests/).
+- **Background tab check**: `scripts/qa-bgerror.sh` checks that a repository that breaks in a background tab does not open an error sheet.
 - **Manual QA**: `scripts/qa-run.sh` builds a test repository under `/tmp/stemma-qa` and starts the Debug app on it. Your own repository list stays unchanged. [QA_CHECKLIST.md](QA_CHECKLIST.md) lists the steps.
 
 ## Roadmap
@@ -107,6 +150,6 @@ Stemma is available under the [MIT License](LICENSE).
 The MIT License of Stemma does not apply to the third-party parts:
 
 - mermaid.js has the MIT License of its own authors. The text is in [mermaid-LICENSE.txt](Stemma/Vendor/mermaid-LICENSE.txt).
-- shiki-swift has the MIT License of its own author. Xcode downloads it as a Swift package, and the license is in its repository.
+- SwiftHighlight has the MIT License of its own author. The text is in [SwiftHighlight-LICENSE.txt](Stemma/Vendor/SwiftHighlight-LICENSE.txt).
 - The project type logos are trademarks of their owners. [logos-LICENSE.txt](Stemma/Vendor/logos-LICENSE.txt) gives the source and license of each set.
 - The editor and terminal icons in `Stemma/AppIcons` are the property of their owners. Stemma shows them only to identify an app.

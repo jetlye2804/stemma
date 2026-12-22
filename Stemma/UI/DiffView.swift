@@ -16,7 +16,7 @@ final class DiffView: NSScrollView {
     fileprivate var pendingLargeDiff: (() -> Void)?
     private let textView: DiffTextView
     private let layout = DiffLayoutManager()
-    // Syntax highlighting: plain text renders first, Shiki spans are applied in place afterwards.
+    // Syntax highlighting: plain text renders first, the colour spans are applied in place afterwards.
     private var jobs: [DiffFileJob] = []
     private var highlightTask: Task<Void, Never>?
     private var generation = 0
