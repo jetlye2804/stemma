@@ -2,7 +2,7 @@
 
 Stemma is a native Git client for macOS. It combines the daily workflow of GitHub Desktop with the commit graph and sidebar of Sourcetree.
 
-![The Graph view of Stemma on a demo repository: the sidebar with branches, the commit graph, and the detail of the selected commit](docs/screenshot-graph.png)
+![The Graph view of Stemma on a demo repository: the sidebar with branches, remotes and tags, and the commit graph](docs/screenshot-graph.png)
 
 Current version: 1.3.4 (28). Download it from the [Releases page](https://github.com/jetlye2804/stemma/releases/latest). The build is not notarized, so macOS blocks the first open. The [Install](#install) section shows how to open it.
 
@@ -104,4 +104,9 @@ The next step is Developer ID signing and notarization, so that the release buil
 
 Stemma is available under the [MIT License](LICENSE).
 
-The third-party parts keep their own licenses, which are in [Stemma/Vendor/](Stemma/Vendor/).
+The MIT License of Stemma does not apply to the third-party parts:
+
+- mermaid.js has the MIT License of its own authors. The text is in [mermaid-LICENSE.txt](Stemma/Vendor/mermaid-LICENSE.txt).
+- shiki-swift has the MIT License of its own author. Xcode downloads it as a Swift package, and the license is in its repository.
+- The project type logos are trademarks of their owners. [logos-LICENSE.txt](Stemma/Vendor/logos-LICENSE.txt) gives the source and license of each set.
+- The editor and terminal icons in `Stemma/AppIcons` are the property of their owners. Stemma shows them only to identify an app.

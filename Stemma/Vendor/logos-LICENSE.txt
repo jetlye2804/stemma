@@ -5,3 +5,13 @@ The *-dark.svg files are the same logos with the black fill changed to white for
 The Objective-C, Rails, Hugo and Jekyll icons (objc.svg, rails.svg, hugo.svg, jekyll.svg) come from vscode-icons
 (https://github.com/vscode-icons/vscode-icons), MIT License, Copyright The vscode-icons Contributors.
 The Express icon (express.svg) comes from Simple Icons (https://github.com/simple-icons/simple-icons), CC0 1.0 Universal.
+
+Editor and terminal icons in Stemma/AppIcons (appicon-*.png) are 64-pixel copies of the app icons of these apps:
+Alacritty, Android Studio, Antigravity, BBEdit, Cursor, Ghostty, GoLand, IntelliJ IDEA, iTerm2, Kiro, kitty, Nova,
+PhpStorm, PyCharm, Rider, Sublime Text, Trae, Visual Studio Code, VSCodium, Warp, WebStorm, WezTerm, Windsurf,
+Xcode and Zed.
+Each icon is the property and the trademark of its owner. The MIT License of Stemma does not apply to these icons.
+Stemma shows an icon only in Settings > Integrations, to identify an editor or a terminal that is not installed.
+For an installed app, Stemma shows the icon that macOS supplies.
+Stemma is not affiliated with these apps or their owners, and the owners do not endorse Stemma.
+If you own one of these icons and want it removed, open an issue at https://github.com/jetlye2804/stemma/issues.
