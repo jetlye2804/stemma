@@ -205,6 +205,14 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, NSToolba
         if lensX.map({ abs($0 - x) >= 0.5 }) ?? true { lensX = x; refreshTabIcons() }
     }
 
+    /// Accent colour of the active tab icon, for the appearance that is drawing. Dark mode mixes in white: the plain accent
+    /// on the grey selection pill measured a contrast of 1.6 to 1 (1.1 to 1 in an inactive window), and the mix gives about 3 to 1.
+    static func tabAccent() -> NSColor {
+        let accent = NSColor.controlAccentColor
+        guard NSAppearance.currentDrawing().bestMatch(from: [.aqua, .darkAqua]) == .darkAqua else { return accent }
+        return accent.usingColorSpace(.sRGB)?.blended(withFraction: 0.5, of: .white) ?? accent
+    }
+
     /// `lens` (only while the glass lens is dragged) is the x range the lens covers, measured from the leading edge of this
     /// icon's segment: the part of the glyph inside it is drawn in the accent colour.
     /// Redraws `image` as a plain bitmap-backed image: accent-coloured when active, template otherwise. Both states go through
@@ -235,10 +243,11 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, NSToolba
         let out = NSImage(size: size, flipped: false) { rect in
             image.draw(in: NSRect(origin: NSPoint(x: glyphX, y: 0), size: image.size))
             if active || count > 0 || tinted != nil {
-                (active ? NSColor.controlAccentColor : NSColor.labelColor).set()
+                let accent = Self.tabAccent()
+                (active ? accent : NSColor.labelColor).set()
                 rect.fill(using: .sourceAtop)
                 if let tinted {
-                    NSColor.controlAccentColor.set()
+                    accent.set()
                     NSGraphicsContext.current?.compositingOperation = .sourceAtop
                     NSBezierPath(roundedRect: tinted, xRadius: tinted.height / 2, yRadius: tinted.height / 2).fill()
                     NSGraphicsContext.current?.compositingOperation = .sourceOver

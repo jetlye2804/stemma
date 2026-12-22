@@ -6,7 +6,7 @@ Stemma is a native Git client for macOS. It combines the daily workflow of GitHu
 
 ![The Graph view of Stemma on a demo repository: the sidebar with branches, remotes and tags, and the commit graph](docs/screenshot-graph.png)
 
-Current version: 1.3.8 (32). Download it from the [Releases page](https://github.com/jetlye2804/stemma/releases/latest). The build is not notarized, so macOS blocks the first open. The [Install](#install) section shows how to open it.
+Current version: 1.3.9 (33). Download it from the [Releases page](https://github.com/jetlye2804/stemma/releases/latest). The build is not notarized, so macOS blocks the first open. The [Install](#install) section shows how to open it.
 
 ## Why Stemma exists
 
