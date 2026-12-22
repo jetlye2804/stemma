@@ -12,6 +12,7 @@ build/Build/Products/Debug/Stemma.app/Contents/MacOS/Stemma -snapshot /tmp/ag-<m
 swiftc -o /tmp/corecheck Stemma/Core/{Shell,Git,GitModels,GitOps,GH}.swift Tests/CoreCheck/main.swift && /tmp/corecheck
 ```
 A change is not done until it builds with **zero errors and zero new warnings** and passes the UI audit below.
+Release builds are stripped (`DEPLOYMENT_POSTPROCESSING` + `STRIP_INSTALLED_PRODUCT` in the Release configuration): an unstripped binary holds the full source folder path of the build machine. Keep these two settings.
 Snapshot artifacts to ignore (not bugs): source-list selection renders as a black bar; glass buttons/bezels render blank.
 
 ## Localization (hard rule)
