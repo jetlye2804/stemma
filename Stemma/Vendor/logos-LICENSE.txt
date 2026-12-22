@@ -1,0 +1,7 @@
+Project type logos in Stemma/Assets.xcassets/ProjectType come from SVG Logos
+(https://github.com/gilbarbara/logos), released under CC0 1.0 Universal.
+The logos are trademarks of their owners. Stemma shows them only to identify the framework or language of a repository.
+The *-dark.svg files are the same logos with the black fill changed to white for Dark appearance.
+The Objective-C, Rails, Hugo and Jekyll icons (objc.svg, rails.svg, hugo.svg, jekyll.svg) come from vscode-icons
+(https://github.com/vscode-icons/vscode-icons), MIT License, Copyright The vscode-icons Contributors.
+The Express icon (express.svg) comes from Simple Icons (https://github.com/simple-icons/simple-icons), CC0 1.0 Universal.

@@ -1,0 +1,15 @@
+{
+  "originHash" : "04e9d091faa62ef434c8b8f536934def549a400072d4731fd6792981eee02578",
+  "pins" : [
+    {
+      "identity" : "shiki-swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/fayazara/shiki-swift.git",
+      "state" : {
+        "revision" : "05563c884a83611bfb838a1c90550a1e8e576600",
+        "version" : "0.1.2"
+      }
+    }
+  ],
+  "version" : 3
+}

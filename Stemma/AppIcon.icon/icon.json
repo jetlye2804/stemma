@@ -1,0 +1,19 @@
+{
+  "fill-specializations" : [
+    { "value" : "automatic" },
+    { "appearance" : "dark", "value" : "automatic" }
+  ],
+  "groups" : [
+    {
+      "layers" : [
+        { "glass" : true, "image-name" : "Nodes.svg", "name" : "Nodes" },
+        { "glass" : true, "image-name" : "Branches.svg", "name" : "Branches" }
+      ],
+      "lighting" : "individual",
+      "shadow" : { "kind" : "layer-color", "opacity" : 0.5 },
+      "specular" : true,
+      "translucency" : { "enabled" : true, "value" : 0.4 }
+    }
+  ],
+  "supported-platforms" : { "squares" : "shared" }
+}
