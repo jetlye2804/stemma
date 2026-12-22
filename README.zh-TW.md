@@ -6,7 +6,7 @@ Stemma 是一款 macOS 原生 Git 用戶端。它把 GitHub Desktop 的日常工
 
 ![Stemma 在示範儲存庫上的圖譜畫面：側邊欄裡的分支、遠端和標籤，以及提交圖譜](docs/screenshot-graph.zh-TW.png)
 
-目前版本：1.3.7 (31)。請到 [Releases 頁面](https://github.com/jetlye2804/stemma/releases/latest)下載。這個版本沒有經過 Apple 公證，所以 macOS 會擋下第一次開啟。開啟方式請看[安裝](#安裝)一節。
+目前版本：1.3.8 (32)。請到 [Releases 頁面](https://github.com/jetlye2804/stemma/releases/latest)下載。這個版本沒有經過 Apple 公證，所以 macOS 會擋下第一次開啟。開啟方式請看[安裝](#安裝)一節。
 
 ## 為什麼做 Stemma
 
@@ -77,7 +77,7 @@ Stemma 與 GitHub、Atlassian 沒有任何關係。
 - macOS 15 Sequoia 或以上版本，並且需要搭載 Apple 晶片的 Mac。Stemma 只建置 arm64 版本，所以 Intel Mac 無法執行。
 - **只在 macOS 27 上測試並驗證過。** 原始碼可以針對 macOS 26 Tahoe 和 macOS 15 Sequoia 建置，但我沒有在這兩個系統上測試或驗證過 Stemma。
 - Liquid Glass 會在 macOS 26 和以上版本顯示。在 macOS 15 上，Stemma 顯示該系統的標準控制項。
-- 1.3.7 版本仍然需要 macOS 27。較低的系統需求已經在原始碼裡，會隨下一個版本發佈。
+- 1.3.7 和更早的版本需要 macOS 27。
 - Git，來自 Apple 的 Command Line Tools 或 Homebrew 都可以。如果沒有安裝 Git，Stemma 會在啟動時提醒你。
 - [GitHub CLI](https://cli.github.com)（`gh`），用於 GitHub 相關功能：登入、議題、拉取請求和發佈。這是選用的。Stemma 使用 `gh` 保存的登入狀態，本身不儲存任何權杖。
 - Xcode 27，只有從原始碼建置時才需要。

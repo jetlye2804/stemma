@@ -6,7 +6,7 @@ Stemma is a native Git client for macOS. It combines the daily workflow of GitHu
 
 ![The Graph view of Stemma on a demo repository: the sidebar with branches, remotes and tags, and the commit graph](docs/screenshot-graph.png)
 
-Current version: 1.3.7 (31). Download it from the [Releases page](https://github.com/jetlye2804/stemma/releases/latest). The build is not notarized, so macOS blocks the first open. The [Install](#install) section shows how to open it.
+Current version: 1.3.8 (32). Download it from the [Releases page](https://github.com/jetlye2804/stemma/releases/latest). The build is not notarized, so macOS blocks the first open. The [Install](#install) section shows how to open it.
 
 ## Why Stemma exists
 
@@ -77,7 +77,7 @@ Stemma is not affiliated with GitHub or Atlassian.
 - macOS 15 Sequoia or later, on a Mac with Apple silicon. Stemma builds for arm64 only, so an Intel Mac cannot run it.
 - **Tested and verified on macOS 27 only.** The source builds for macOS 26 Tahoe and macOS 15 Sequoia, but I did not test or verify Stemma on these two systems.
 - Liquid Glass shows on macOS 26 and later. On macOS 15, Stemma shows the standard controls of that system.
-- The 1.3.7 release still needs macOS 27. The lower minimum is in the source code and comes with the next release.
+- Version 1.3.7 and older versions need macOS 27.
 - Git, from Apple's Command Line Tools or from Homebrew. Stemma tells you when it starts if Git is missing.
 - The [GitHub CLI](https://cli.github.com) (`gh`) for the GitHub features: sign-in, issues, pull requests and publish. It is optional. Stemma uses the login that `gh` holds and stores no tokens.
 - Xcode 27, only if you build the app from source.
