@@ -74,7 +74,10 @@ Stemma 與 GitHub、Atlassian 沒有任何關係。
 
 ## 系統需求
 
-- macOS 27 或以上版本。macOS 27 只能在 Apple 晶片上執行，Stemma 也只建置 arm64 版本。
+- macOS 15 Sequoia 或以上版本，並且需要搭載 Apple 晶片的 Mac。Stemma 只建置 arm64 版本，所以 Intel Mac 無法執行。
+- **只在 macOS 27 上測試並驗證過。** 原始碼可以針對 macOS 26 Tahoe 和 macOS 15 Sequoia 建置，但我沒有在這兩個系統上測試或驗證過 Stemma。
+- Liquid Glass 會在 macOS 26 和以上版本顯示。在 macOS 15 上，Stemma 顯示該系統的標準控制項。
+- 1.3.7 版本仍然需要 macOS 27。較低的系統需求已經在原始碼裡，會隨下一個版本發佈。
 - Git，來自 Apple 的 Command Line Tools 或 Homebrew 都可以。如果沒有安裝 Git，Stemma 會在啟動時提醒你。
 - [GitHub CLI](https://cli.github.com)（`gh`），用於 GitHub 相關功能：登入、議題、拉取請求和發佈。這是選用的。Stemma 使用 `gh` 保存的登入狀態，本身不儲存任何權杖。
 - Xcode 27，只有從原始碼建置時才需要。
@@ -115,7 +118,7 @@ open build/Build/Products/Release/Stemma.app
 ## 技術
 
 - **Swift 6 和 AppKit。** Stemma 自己的原始檔都不使用 SwiftUI，App 也不使用 Mac Catalyst 或 UIKit。
-- **整個介面都採用 Liquid Glass**，全部透過標準的 AppKit 元件實作：工具列、側邊欄、玻璃按鈕和玻璃效果顯示區。圖像使用 SF Symbols。
+- **整個介面都採用 Liquid Glass**（macOS 26 和以上版本），全部透過標準的 AppKit 元件實作：工具列、側邊欄、玻璃按鈕和玻璃效果顯示區。圖像使用 SF Symbols。
 - **透過 `git` 指令列使用 Git**，透過 `gh` 使用 GitHub。Stemma 沒有內建 Git 函式庫。
 - **一個 Swift 套件**，透過 Swift Package Manager 加入：[SwiftHighlight](https://github.com/CreatureSurvive/SwiftHighlight) 1.0.0（MIT，鎖定在確切版本），用於差異裡的語法上色。這個套件會連結 SwiftUI。
 - **一個內建的指令碼**：[mermaid.js](https://github.com/mermaid-js/mermaid) 12.4.0（MIT），用來繪製議題和拉取請求內文裡的 Mermaid 圖表。Stemma 不會從網路載入它。

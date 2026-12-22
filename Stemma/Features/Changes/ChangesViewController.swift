@@ -209,7 +209,7 @@ final class ChangesViewController: RepoViewController, NSTableViewDataSource, NS
         descHeight.isActive = true
         descBox.heightAnchor.constraint(greaterThanOrEqualToConstant: 40).isActive = true
         amend.target = self; amend.action = #selector(amendToggled)
-        commitButton.bezelStyle = .glass
+        commitButton.useGlassBezel()
         commitButton.bezelColor = .controlAccentColor
         commitButton.keyEquivalent = "\r"
         commitButton.keyEquivalentModifierMask = .command

@@ -168,7 +168,7 @@ private final class PickerCell: NSTableCellView {
         empty.textColor = .secondaryLabelColor
         empty.alignment = .center
         empty.isHidden = true
-        newButton.bezelStyle = .glass
+        newButton.useGlassBezel()
         newButton.target = self
         newButton.action = #selector(newItem)
         newButton.controlSize = .large

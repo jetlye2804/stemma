@@ -181,6 +181,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, NSToolba
     }
 
     private func watchLensDrags() {
+        guard #available(macOS 27.0, *) else { return }   // only the macOS 27 tab group has a glass lens to follow
         lensMonitor = NSEvent.addLocalMonitorForEvents(matching: .leftMouseDown) { [weak self] e in
             if let self, e.window === window, let c = tabControl, c.bounds.contains(c.convert(e.locationInWindow, from: nil)) {
                 let x = c.convert(e.locationInWindow, from: nil).x, seg = c.bounds.width / CGFloat(MainTab.allCases.count)
@@ -380,7 +381,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, NSToolba
                 labels: MainTab.allCases.map(\.title),
                 target: self, action: #selector(showTab(_:)))
             group.controlRepresentation = .expanded
-            group.role = .tabs   // macOS 27: Liquid Glass tab treatment (sliding/interactive selection)
+            if #available(macOS 27.0, *) { group.role = .tabs }   // Liquid Glass tab treatment (sliding/interactive selection); older systems show the plain group
             group.selectedIndex = tabs.selectedTabViewItemIndex
             for (sub, tab) in zip(group.subitems, MainTab.allCases) { sub.toolTip = String(localized: "\(tab.title) (⌘\(tab.rawValue + 1))", comment: "Tab toolbar tooltip; tab name and shortcut number") }
             group.visibilityPriority = .high   // primary navigation overflows last

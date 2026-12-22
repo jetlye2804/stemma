@@ -122,7 +122,7 @@ import AppKit
                 b.toolTip = title
                 b.setAccessibilityLabel(title)
             } else { b.title = title }
-            b.bezelStyle = .glass
+            b.useGlassBezel()
             b.target = self
             b.action = action
         }

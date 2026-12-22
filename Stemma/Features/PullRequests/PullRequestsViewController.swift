@@ -18,7 +18,7 @@ final class PullRequestsViewController: GHTabController {
     override func extraStripViews() -> [NSView] {
         let b = NSButton(title: String(localized: "New Pull Request", comment: "Pull Requests tab button; opens the pull request preview"),
                          target: nil, action: #selector(MainWindowController.previewPullRequest(_:)))   // nil target: this window's controller
-        b.bezelStyle = .glass
+        b.useGlassBezel()
         b.toolTip = String(localized: "Compare your branch and create a pull request", comment: "Tooltip")
         return [b]
     }
@@ -280,7 +280,7 @@ final class PullRequestsViewController: GHTabController {
 
         let open = NSButton(title: String(localized: "Open on GitHub", comment: "Button"), target: self, action: #selector(openOnGitHub))
         let checkout = NSButton(title: String(localized: "Check Out Branch…", comment: "Button; checks out the PR branch locally"), target: self, action: #selector(checkOut))
-        for b in [open, checkout] { b.bezelStyle = .glass }
+        for b in [open, checkout] { b.useGlassBezel() }
         checkout.isEnabled = pr.state == "OPEN"
         let gap = NSView(); gap.setContentHuggingPriority(.init(1), for: .horizontal)
         let actions = NSStackView(views: [open, checkout, gap, makeMarkdownSwitch()]); actions.spacing = 8; actions.alignment = .centerY

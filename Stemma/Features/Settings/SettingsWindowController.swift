@@ -274,7 +274,7 @@ private final class IntegrationsSettingsPane: SettingsPane {
         if !missing.isEmpty {
             let rows = missing.map { app in
                 let get = ClosureButton(title: String(localized: "Download", comment: "Settings: open an app's download page")) { NSWorkspace.shared.open(app.download) }
-                get.bezelStyle = .glass
+                get.useGlassBezel()
                 get.controlSize = .small
                 get.toolTip = app.download.absoluteString
                 // Bundled 64px logos (AppIcons/appicon-<key>.png); dashed placeholder if one is missing.

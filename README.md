@@ -74,7 +74,10 @@ Stemma is not affiliated with GitHub or Atlassian.
 
 ## Requirements
 
-- macOS 27 or later. macOS 27 runs only on Apple silicon, and Stemma builds for arm64 only.
+- macOS 15 Sequoia or later, on a Mac with Apple silicon. Stemma builds for arm64 only, so an Intel Mac cannot run it.
+- **Tested and verified on macOS 27 only.** The source builds for macOS 26 Tahoe and macOS 15 Sequoia, but I did not test or verify Stemma on these two systems.
+- Liquid Glass shows on macOS 26 and later. On macOS 15, Stemma shows the standard controls of that system.
+- The 1.3.7 release still needs macOS 27. The lower minimum is in the source code and comes with the next release.
 - Git, from Apple's Command Line Tools or from Homebrew. Stemma tells you when it starts if Git is missing.
 - The [GitHub CLI](https://cli.github.com) (`gh`) for the GitHub features: sign-in, issues, pull requests and publish. It is optional. Stemma uses the login that `gh` holds and stores no tokens.
 - Xcode 27, only if you build the app from source.
@@ -115,7 +118,7 @@ The project uses manual signing with my development team. The two overrides in t
 ## Technology
 
 - **Swift 6 and AppKit.** No Stemma source file uses SwiftUI, and the app does not use Mac Catalyst or UIKit.
-- **Liquid Glass in the full interface**, through standard AppKit components: the toolbar, the sidebar, glass buttons and glass effect views. Icons are SF Symbols.
+- **Liquid Glass in the full interface** on macOS 26 and later, through standard AppKit components: the toolbar, the sidebar, glass buttons and glass effect views. Icons are SF Symbols.
 - **Git through the `git` command line** and GitHub through `gh`. Stemma has no Git library of its own.
 - **One Swift package**, added through Swift Package Manager: [SwiftHighlight](https://github.com/CreatureSurvive/SwiftHighlight) 1.0.0 (MIT, pinned to the exact version), for syntax highlighting in diffs. This package links SwiftUI.
 - **One bundled script**: [mermaid.js](https://github.com/mermaid-js/mermaid) 12.4.0 (MIT), which draws Mermaid diagrams in issue and pull request text. Stemma does not load it from a network.

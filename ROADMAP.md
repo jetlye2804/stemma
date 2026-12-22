@@ -1,6 +1,6 @@
 # Stemma Roadmap
 
-Lightweight macOS Git client (SourceTree + GitHub Desktop) in Swift, mainly AppKit, macOS 27, Liquid Glass.
+Lightweight macOS Git client (SourceTree + GitHub Desktop) in Swift, mainly AppKit, macOS 15 minimum (tested on macOS 27 only), Liquid Glass on macOS 26 and later.
 Each wave is built by parallel module agents, reviewed by a separate agent, fixed, and merged to `main`.
 The module contract (file ownership, core API, UI, safety and localization rules) is in [CLAUDE.md](CLAUDE.md).
 

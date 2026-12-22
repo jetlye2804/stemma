@@ -153,7 +153,7 @@ final class IssuesViewController: GHTabController {
         let grid = GHKit.grid(rows); views.append(grid); atMost.append(grid)
 
         let open = NSButton(title: String(localized: "Open on GitHub", comment: "Button"), target: self, action: #selector(openOnGitHub))
-        open.bezelStyle = .glass
+        open.useGlassBezel()
         let gap = NSView(); gap.setContentHuggingPriority(.init(1), for: .horizontal)
         let actions = NSStackView(views: [open, gap, makeMarkdownSwitch()]); actions.spacing = 8; actions.alignment = .centerY
         views.append(actions); fill.append(actions)

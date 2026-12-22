@@ -44,7 +44,8 @@ final class ChangesSuggestionsView: NSStackView {
                               detail: nil, buttons: [(String(localized: "Open in \(editor.name)", comment: "Changes suggestion button; editor app name"), false, {
                                   NSApp.sendAction(#selector(MainWindowController.openInEditor(_:)), to: nil, from: nil) })]))
         }
-        cards.append(card(symbol: "finder", tint: .systemBlue, title: String(localized: "View the files in Finder", comment: "Changes suggestion title"),
+        let finder = if #available(macOS 26.0, *) { "finder" } else { "folder" }   // the "finder" symbol is new in macOS 26
+        cards.append(card(symbol: finder, tint: .systemBlue, title: String(localized: "View the files in Finder", comment: "Changes suggestion title"),
                           detail: nil, buttons: [(String(localized: "Show in Finder", comment: "Changes suggestion button"), false, {
                               NSApp.sendAction(#selector(MainWindowController.showInFinder(_:)), to: nil, from: nil) })]))
         if repo.githubSlug != nil {
@@ -139,7 +140,7 @@ final class ChangesSuggestionsView: NSStackView {
         text.setHuggingPriority(.init(1), for: .horizontal)   // the text takes all spare width, so the buttons sit flush right
         let buttonViews = buttons.map { action -> NSButton in
             let b = ClosureButton(title: action.title, run: action.run)
-            b.bezelStyle = .glass
+            b.useGlassBezel()
             b.controlSize = .regular
             if action.primary { b.bezelColor = .controlAccentColor; b.keyEquivalent = "" }
             b.setContentCompressionResistancePriority(.required, for: .horizontal)

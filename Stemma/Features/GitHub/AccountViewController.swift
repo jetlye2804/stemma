@@ -387,7 +387,7 @@ final class AccountViewController: NSViewController {
 
     private func button(_ title: String, _ action: Selector, prominent: Bool = false, login: String? = nil) -> NSButton {
         let b = NSButton(title: title, target: self, action: action)
-        b.bezelStyle = .glass
+        b.useGlassBezel()
         if prominent { b.bezelColor = .controlAccentColor }
         if let login { b.identifier = NSUserInterfaceItemIdentifier(login) }   // which account the row's button acts on
         b.setContentHuggingPriority(.required, for: .horizontal)
@@ -399,7 +399,7 @@ final class AccountViewController: NSViewController {
         let b = NSButton(image: NSImage(systemSymbolName: "doc.on.doc", accessibilityDescription: String(localized: "Copy", comment: "Accessibility description")) ?? NSImage(),
                          target: self, action: #selector(copyCommand(_:)))
         b.toolTip = String(localized: "Copy", comment: "Tooltip")
-        b.bezelStyle = .glass
+        b.useGlassBezel()
         b.identifier = NSUserInterfaceItemIdentifier(text)
         return b
     }

@@ -125,7 +125,7 @@ extension BranchActions {
         hint.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         func arrow(_ b: NSButton, _ symbol: String, _ label: String, _ action: Selector) {
             b.image = NSImage(systemSymbolName: symbol, accessibilityDescription: label)
-            b.bezelStyle = .glass
+            b.useGlassBezel()
             b.controlSize = .small
             b.toolTip = label
             b.setAccessibilityLabel(label)

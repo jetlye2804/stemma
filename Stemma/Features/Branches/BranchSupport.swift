@@ -135,6 +135,16 @@ extension NSViewController {
         row.spacing = 6
         row.edgeInsets = NSEdgeInsets(top: 0, left: 10, bottom: 0, right: 10)
         row.translatesAutoresizingMaskIntoConstraints = false
+        if #unavailable(macOS 26.0) {   // before macOS 26 the toolbar draws no capsule: show the rounded fill of a standard toolbar field
+            let bezel = NSBox(frame: bounds)
+            bezel.boxType = .custom
+            bezel.titlePosition = .noTitle
+            bezel.borderWidth = 0
+            bezel.cornerRadius = 6
+            bezel.fillColor = .quaternarySystemFill
+            bezel.autoresizingMask = [.width, .height]
+            addSubview(bezel)
+        }
         addSubview(row)
         NSLayoutConstraint.activate([
             row.leadingAnchor.constraint(equalTo: leadingAnchor), row.trailingAnchor.constraint(equalTo: trailingAnchor),

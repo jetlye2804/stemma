@@ -147,8 +147,8 @@ enum GHKit {
     /// Liquid Glass look of the toolbar view switcher: capsule track, selected segment as a raised pill.
     static func liquidSegmented(_ c: NSSegmentedControl) {
         c.segmentStyle = .capsule
-        c.borderShape = .capsule
-        c.role = .tabs
+        if #available(macOS 26.0, *) { c.borderShape = .capsule }
+        if #available(macOS 27.0, *) { c.role = .tabs }
     }
 }
 

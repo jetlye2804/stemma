@@ -71,7 +71,7 @@ class GHTabController: RepoViewController, NSTableViewDataSource, NSTableViewDel
         search.setContentHuggingPriority(.init(1), for: .horizontal)
         search.widthAnchor.constraint(greaterThanOrEqualToConstant: 140).isActive = true
         refreshButton.image = NSImage(systemSymbolName: "arrow.clockwise", accessibilityDescription: String(localized: "Refresh", comment: "Accessibility description"))
-        refreshButton.bezelStyle = .glass
+        refreshButton.useGlassBezel()
         refreshButton.toolTip = String(localized: "Refresh", comment: "Tooltip")
         refreshButton.target = self; refreshButton.action = #selector(manualRefresh)
         spinner.style = .spinning; spinner.controlSize = .small; spinner.isDisplayedWhenStopped = false
