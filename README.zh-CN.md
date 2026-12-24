@@ -6,7 +6,7 @@ Stemma 是一款 macOS 原生 Git 客户端。它把 GitHub Desktop 的日常工
 
 ![Stemma 在演示仓库上的图谱视图：侧边栏中的分支、远程和标签，以及提交图谱](docs/screenshot-graph.zh-CN.png)
 
-当前版本：1.3.9 (33)。请在 [Releases 页面](https://github.com/jetlye2804/stemma/releases/latest)下载。这个构建没有经过 Apple 公证，所以 macOS 会拦截第一次打开。打开方法见[安装](#安装)一节。
+当前版本：1.4.0 (34)。请在 [Releases 页面](https://github.com/jetlye2804/stemma/releases/latest)下载。这个构建没有经过 Apple 公证，所以 macOS 会拦截第一次打开。打开方法见[安装](#安装)一节。
 
 ## 为什么做 Stemma
 
