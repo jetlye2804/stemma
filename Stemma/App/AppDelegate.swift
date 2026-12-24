@@ -97,6 +97,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                             @MainActor func cells(_ v: NSView) -> [HistoryCommitCell] { ((v as? HistoryCommitCell).map { [$0] } ?? []) + v.subviews.flatMap { cells($0) } }
                             NSApp.windows.compactMap(\.contentView).flatMap { cells($0) }.first(where: \.hasMorePill)?.showAllRefs()
                         }
+                    case "graphgroup": wc.tabs.children.compactMap { $0 as? GraphViewController }.first?.editGroup(UserDefaults.standard.string(forKey: "snapshotGroup"))   // -snapshotTab 2; no -snapshotGroup = new group
                     case "prpreview": wc.previewPullRequest(nil)   // + `-snapshotPRFiles YES` for the Files tab
                     case "merge": if let r = wc.repo { Task { await BranchActions.merge(repo: r, window: wc.window, preselect: UserDefaults.standard.string(forKey: "snapshotBranch")) } }
                     case "prcreate": wc.createPullRequest(nil)

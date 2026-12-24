@@ -68,7 +68,7 @@ class HistoryCommitListController: RepoViewController, NSTableViewDataSource, NS
         configureTable()
         commitMenu = HistoryCommitMenu(owner: self, table: table) { [weak self] row in
             guard let self, row >= 0, row < shown.count else { return nil }
-            return shown[row]
+            return shown[row].sha.isEmpty ? nil : shown[row]   // the Graph's "Uncommitted changes" row is not a commit
         }
         split.isVertical = sideBySide
         split.dividerStyle = .thin
@@ -303,7 +303,7 @@ class HistoryCommitListController: RepoViewController, NSTableViewDataSource, NS
     func tableViewSelectionDidChange(_ notification: Notification) {
         updateDetail()
         let sel = selectedSHAs()
-        if sel.count == 1 { windowController?.focusedCommitSHA = sel[0] }   // History ⇄ Graph stay on the same commit
+        if sel.count == 1, !sel[0].isEmpty { windowController?.focusedCommitSHA = sel[0] }   // History ⇄ Graph stay on the same commit
     }
 
     /// Esc clears the commit selection (and the History ⇄ Graph focus, so the other view doesn't select it again).
@@ -327,7 +327,8 @@ class HistoryCommitListController: RepoViewController, NSTableViewDataSource, NS
 
     private func updateDetail() {
         let sel = table.selectedRowIndexes.filter { $0 < shown.count }
-        if sel.count == 1, let repo { detail.show(shown[sel[0]], repo: repo) }
+        if sel.count == 1, shown[sel[0]].sha.isEmpty { detail.showPlaceholder(String(localized: "Open the Changes tab to see and commit these changes.", comment: "Detail placeholder for the Uncommitted changes row of the graph")) }
+        else if sel.count == 1, let repo { detail.show(shown[sel[0]], repo: repo) }
         else { detail.showPlaceholder(sel.isEmpty ? String(localized: "Select a commit to see its changes", comment: "Detail placeholder with no selection") : String(localized: "\(sel.count) commits selected", comment: "Detail placeholder; number of selected commits")) }
     }
 

@@ -61,7 +61,7 @@ Stemma is not affiliated with GitHub or Atlassian.
 ## Features
 
 - **Changes**: select files, hunks or single lines for a commit. Commit, amend, undo, discard (to the Trash), ignore, stash and pop.
-- **History and Graph**: a GitHub Desktop style history and a Sourcetree style graph. The commit menu has checkout, branch, tag, cherry-pick, revert and reset.
+- **History and Graph**: a GitHub Desktop style history and a Sourcetree style graph. The commit menu has checkout, branch, tag, cherry-pick, revert and reset. The graph shows an "Uncommitted changes" row on top, and branch groups show a set of branches that you select together.
 - **Branches and sync**: fetch, pull, push, publish, and force push with lease. Merge with a conflict preview, rebase, and interactive rebase (reorder, reword, squash, fixup, drop).
 - **Conflicts**: a 3-way merge editor that shows current, base and incoming text, with a result you can edit.
 - **Sidebar**: branches, remotes, tags, stashes, worktrees, submodules and subtrees, each with right-click actions.

@@ -61,3 +61,12 @@ for cut in 0...big.count {
     check(got == lay(big), "split at \(cut)")
 }
 print("GraphCheck OK")
+
+// "Uncommitted changes" row (empty sha) on top: its lane goes through newer commits of other branches and ends at HEAD
+var w = GraphLayout()
+let top = w.append(sha: "", parents: ["h"])
+r = [top] + w.append([c("x", ["a"]), c("h", ["a"]), c("a", [])])
+check(r[0].lane == 0 && r[0].incoming.isEmpty && r[0].outgoing.map(\.lane) == [0], "uncommitted row starts lane 0")
+check(r[1].lane == 1 && r[1].through.map(\.lane) == [0], "other branch tip beside the uncommitted lane")
+check(r[2].lane == 0 && r[2].incoming.map(\.lane) == [0] && r[2].color == r[0].color, "HEAD ends the uncommitted lane")
+print("uncommitted row OK")

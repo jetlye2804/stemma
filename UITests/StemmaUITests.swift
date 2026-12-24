@@ -325,6 +325,75 @@ final class StemmaUITests: XCTestCase {
         XCTAssertNotEqual(head(), git(demo, "rev-parse", "feature/pick"), "a new commit, not the original")
     }
 
+    /// Graph: the "Uncommitted changes" row opens Changes on a double-click. A branch group is made, changed and deleted
+    /// from the "Show" popup, and a group whose branches are all deleted goes away.
+    func testGraphUncommittedRowAndBranchGroups() {
+        openDemo()
+        app.typeKey("3", modifierFlags: .command)
+        let wip = app.staticTexts["Uncommitted changes"].firstMatch
+        XCTAssertTrue(wip.waitForExistence(timeout: 20), "Uncommitted changes row")
+        wip.doubleClick()
+        waitUntil("Changes tab shows") { self.el("changes.summary").isHittable }
+        app.typeKey("3", modifierFlags: .command)
+
+        let popup = el("graph.scope")
+        func choose(_ item: String) {
+            click(popup, "Show popup")
+            click(app.menuItems[item].firstMatch, "popup item \(item)", timeout: 5)
+        }
+        let sheet = app.sheets.firstMatch
+        // New: only feature/clean. It started before the tip of main (HEAD), so HEAD and the top row go away.
+        XCTAssertTrue(app.staticTexts["Pick me"].firstMatch.waitForExistence(timeout: 20), "newest commit in All Branches")
+        choose("New Group\u{2026}")
+        let name = sheet.textFields.firstMatch
+        click(name, "group name field")
+        name.typeText("picks")
+        XCTAssertFalse(button("Save", in: sheet).isEnabled, "Save needs a branch")
+        click(sheet.checkBoxes["feature/clean"].firstMatch, "feature/clean checkbox")
+        clickWhenEnabled(button("Save", in: sheet), "Save button")
+        waitUntil("group is the scope") { popup.value as? String == "picks" }
+        waitUntil("only the group's commits show") { !self.app.staticTexts["Pick me"].firstMatch.exists && self.app.staticTexts["Add clean feature"].firstMatch.exists }
+        XCTAssertFalse(wip.exists, "HEAD is not in this group: no Uncommitted changes row")
+
+        // Edit: new name and one more branch. Both are there when the sheet opens again.
+        choose("Edit \u{201C}picks\u{201D}\u{2026}")
+        click(name, "group name field")
+        name.typeText("2")
+        click(sheet.checkBoxes["feature/pick"].firstMatch, "feature/pick checkbox")
+        clickWhenEnabled(button("Save", in: sheet), "Save button")
+        waitUntil("new name is the scope") { popup.value as? String == "picks2" }
+        waitUntil("the added branch and the top row show") { self.app.staticTexts["Pick me"].firstMatch.exists && wip.exists }
+        choose("Edit \u{201C}picks2\u{201D}\u{2026}")
+        XCTAssertTrue(sheet.checkBoxes["feature/clean"].firstMatch.waitForExistence(timeout: 5), "sheet opens again")
+        XCTAssertEqual(sheet.checkBoxes["feature/clean"].firstMatch.value as? Int, 1, "feature/clean is saved")
+        XCTAssertEqual(sheet.checkBoxes["feature/pick"].firstMatch.value as? Int, 1, "feature/pick is saved")
+        click(button("Cancel", in: sheet), "Cancel button")
+
+        // Delete: asks first, then All Branches shows again.
+        choose("Delete \u{201C}picks2\u{201D}\u{2026}")
+        click(anyButton("Delete"), "Delete confirmation")
+        waitUntil("All Branches after delete") { popup.value as? String == "All Branches" }
+        click(popup, "Show popup")
+        XCTAssertTrue(app.menuItems["New Group\u{2026}"].firstMatch.waitForExistence(timeout: 5), "popup menu")
+        XCTAssertFalse(app.menuItems["picks2"].firstMatch.exists, "deleted group is not in the popup")
+        app.typeKey(.escape, modifierFlags: [])
+
+        // A group goes away when all its branches are deleted.
+        choose("New Group\u{2026}")
+        click(name, "group name field")
+        name.typeText("gone")
+        click(sheet.checkBoxes["feature/pick"].firstMatch, "feature/pick checkbox")
+        clickWhenEnabled(button("Save", in: sheet), "Save button")
+        waitUntil("group is the scope") { popup.value as? String == "gone" }
+        git(demo, "branch", "-D", "feature/pick")
+        click(app.checkBoxes["Show remote branches"].firstMatch, "Show remote branches checkbox")   // makes the Graph load again
+        waitUntil("All Branches after the branch is deleted") { popup.value as? String == "All Branches" }
+        click(popup, "Show popup")
+        XCTAssertTrue(app.menuItems["New Group\u{2026}"].firstMatch.waitForExistence(timeout: 5), "popup menu")
+        XCTAssertFalse(app.menuItems["gone"].firstMatch.exists, "group without branches is removed")
+        app.typeKey(.escape, modifierFlags: [])
+    }
+
     /// The Graph bottom bar button hides and shows the commit detail pane; Esc clears the selection.
     func testGraphDetailToggleAndEscape() {
         openDemo()

@@ -639,6 +639,23 @@
         }
       }
     },
+    "A group with this name already exists." : {
+      "comment" : "Tooltip of the disabled Save button in the branch group sheet",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已有同名的分组。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已有相同名稱的群組。"
+          }
+        }
+      }
+    },
     "A local branch “%@” already exists" : {
       "comment" : "Alert text",
       "localizations" : {
@@ -1791,6 +1808,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已合併到「%@」且沒有未提交更動的分支。"
+          }
+        }
+      }
+    },
+    "Branches:" : {
+      "comment" : "Form label",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分支："
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分支："
           }
         }
       }
@@ -4734,7 +4768,7 @@
       }
     },
     "Delete" : {
-      "comment" : "Alert button\nButton or title text",
+      "comment" : "Alert button\nButton or title text\nButton title",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -4886,6 +4920,23 @@
         }
       }
     },
+    "Delete the group “%@”?" : {
+      "comment" : "Alert title; branch group name",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "删除分组“%@”？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刪除群組「%@」？"
+          }
+        }
+      }
+    },
     "Delete “%@” on the remote?" : {
       "comment" : "Alert title",
       "localizations" : {
@@ -4904,7 +4955,7 @@
       }
     },
     "Delete “%@”…" : {
-      "comment" : "Commit menu: ref submenu item",
+      "comment" : "Commit menu: ref submenu item\nGraph scope popup item; branch group name",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -5511,6 +5562,23 @@
         }
       }
     },
+    "Edit Branch Group" : {
+      "comment" : "Sheet title",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "编辑分支分组"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "編輯分支群組"
+          }
+        }
+      }
+    },
     "Edit files in your editor and they will show up here, ready to commit." : {
       "comment" : "Empty state or section text",
       "localizations" : {
@@ -5541,6 +5609,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "請先編輯檔案，移除 <<<<<<<、======= 和 >>>>>>> 行。現在標示為已解決會把這些標記一併提交。"
+          }
+        }
+      }
+    },
+    "Edit “%@”…" : {
+      "comment" : "Graph scope popup item; branch group name",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "编辑“%@”…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "編輯「%@」⋯"
           }
         }
       }
@@ -6794,6 +6879,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "圖譜"
+          }
+        }
+      }
+    },
+    "Group name" : {
+      "comment" : "Placeholder of the branch group name field",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分组名称"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "群組名稱"
+          }
+        }
+      }
+    },
+    "Groups" : {
+      "comment" : "Graph scope popup section: branch groups",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分组"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "群組"
           }
         }
       }
@@ -8454,6 +8573,23 @@
         }
       }
     },
+    "New Branch Group" : {
+      "comment" : "Sheet title",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新建分支分组"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新增分支群組"
+          }
+        }
+      }
+    },
     "New Branch from Here…" : {
       "comment" : "User-visible text in branch, sync or conflict UI",
       "localizations" : {
@@ -8501,6 +8637,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "新增分支⋯"
+          }
+        }
+      }
+    },
+    "New Group…" : {
+      "comment" : "Graph scope popup item",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新建分组…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新增群組⋯"
           }
         }
       }
@@ -10014,6 +10167,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在 GitHub 上打開"
+          }
+        }
+      }
+    },
+    "Open the Changes tab to see and commit these changes." : {
+      "comment" : "Detail placeholder for the Uncommitted changes row of the graph",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开“更改”标签页以查看并提交这些更改。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打開「更動」分頁以檢視並提交這些更動。"
           }
         }
       }
@@ -12459,7 +12629,7 @@
       }
     },
     "Save" : {
-      "comment" : "Alert button",
+      "comment" : "Alert button\nButton title",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -13933,6 +14103,23 @@
         }
       }
     },
+    "The branches stay as they are." : {
+      "comment" : "Alert message when a branch group is deleted",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分支保持不变。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分支維持不變。"
+          }
+        }
+      }
+    },
     "The commits that changed this folder are pushed to %@." : {
       "comment" : "Alert detail; repository URL",
       "localizations" : {
@@ -14071,6 +14258,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "檔案夾已不存在。請使用「清除失效的工作樹」進行清理。"
+          }
+        }
+      }
+    },
+    "The graph shows the selected branches together." : {
+      "comment" : "Branch group sheet subtitle",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "图谱会同时显示所选的分支。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "圖譜會同時顯示所選的分支。"
           }
         }
       }
@@ -14918,7 +15122,7 @@
       }
     },
     "Uncommitted changes" : {
-      "comment" : "Accessibility label for the changes dot",
+      "comment" : "Accessibility label for the changes dot\nTop row of the graph when the working tree has changes",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {

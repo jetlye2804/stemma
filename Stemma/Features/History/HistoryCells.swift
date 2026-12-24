@@ -215,7 +215,7 @@ final class HistoryCommitCell: NSTableCellView {
         let lineH = twoLine ? bounds.height / 2 : bounds.height
         let line1 = NSRect(x: 0, y: 0, width: bounds.width, height: lineH)
         let subject = commit.subject.isEmpty ? String(localized: "(no message)", comment: "Placeholder for a commit with an empty message") : commit.subject
-        let font = NSFont.systemFont(ofSize: 13, weight: twoLine ? .medium : .regular)
+        let font = NSFont.systemFont(ofSize: 13, weight: commit.sha.isEmpty ? .bold : twoLine ? .medium : .regular)   // empty sha = "Uncommitted changes" row
         let h = ceil(font.boundingRectForFont.height)
         var right = bounds.width - inset   // text and badges end here
         if unpushed {
